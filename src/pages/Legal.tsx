@@ -80,14 +80,14 @@ export const Confidentialite = () => (
         <tr>
           <td>Adresse du site soumise et résultat de l'analyse</td>
           <td>Produire le fichier, éviter de relancer un navigateur pour la même page</td>
-          <td>[base légale à confirmer par l'éditeur]</td>
+          <td>Exécution du service que vous demandez (article 6.1.b du RGPD)</td>
           <td>7 jours en cache</td>
         </tr>
         <tr>
           <td>Adresse IP</td>
           <td>Limiter le nombre d'analyses par minute et protéger le service</td>
-          <td>[base légale à confirmer par l'éditeur]</td>
-          <td>Non enregistrée par l'éditeur ; journaux de l'hébergeur : [durée à confirmer]</td>
+          <td>Intérêt légitime de l'éditeur : protéger le service contre les abus (article 6.1.f du RGPD)</td>
+          <td>Non enregistrée par l'éditeur. L'hébergeur (Cloudflare) la traite pour acheminer et protéger le trafic, pour la durée fixée par sa <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité</a></td>
         </tr>
         <tr>
           <td>Réglages d'accessibilité (taille du texte, contraste, police, animations, noir pur OLED)</td>
