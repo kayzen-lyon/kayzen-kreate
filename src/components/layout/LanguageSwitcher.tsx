@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { useI18n } from "@/i18n";
-import { LOCALES, pathFor } from "@/i18n/locales";
+import { LEGAL_PAGES, LOCALES, pathFor } from "@/i18n/locales";
 
 const Flag = ({ code }: { code: string }) => <img src={`/flags/${code}.svg`} alt="" width={22} height={16} className="h-4 w-[22px] shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_hsl(var(--border))]" loading="lazy" decoding="async" />;
 
@@ -72,7 +72,7 @@ export const LanguageSwitcher = ({ compact = false }: { compact?: boolean }) => 
             return (
               <li key={l.code}>
                 <a
-                  href={pathFor(l, page)}
+                  href={pathFor(l, LEGAL_PAGES.includes(page) && l.code !== "fr" ? "/" : page)}
                   hrefLang={l.hreflang}
                   lang={l.hreflang}
                   aria-current={current ? "true" : undefined}

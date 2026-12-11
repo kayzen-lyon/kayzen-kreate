@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 import { KzEyebrow } from "@/components/kz";
 import { EDITOR, HOST, REPO_URL, SITE_URL } from "@/lib/site";
 
-const UPDATED = "3 décembre 2026";
+const UPDATED = "5 décembre 2026";
 
 const Page = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="kz-surface-base py-[var(--section-y)]" aria-labelledby="legal-title">

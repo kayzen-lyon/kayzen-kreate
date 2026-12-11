@@ -46,6 +46,7 @@ export const dictEs: Dict = {
   common: {
     skip: "Ir al contenido",
     newTab: " (nueva pestaña)",
+    noscript: "Activa JavaScript para usar el generador. El código fuente está en https://github.com/kayzen-lyon/kayzen-kreate",
     home: "Kreate, inicio",
     generate: "Generar un DESIGN.md",
     readMore: "Más información",
@@ -175,6 +176,9 @@ export const dictEs: Dict = {
     unreadable: "Respuesta ilegible del servidor. Vuelve a intentarlo en un momento.",
     failed: "No se ha podido realizar el análisis.",
     localTimeout: "La página ha tardado más de 30 segundos en cargarse.",
+    localUpstream: "No se ha podido cargar el sitio (error o acceso denegado).",
+    localNotHtml: "Esta dirección no devuelve una página HTML.",
+    localTooBig: "La página es demasiado pesada para el modo local (más de 3 MB).",
     localUnreadable: "Página ilegible.",
     localEmpty: "La página casi no muestra nada sin JavaScript, así que el modo local no puede medirla. Vuelve a intentarlo mañana con el navegador remoto.",
     result: {
@@ -473,6 +477,6 @@ export const dictEs: Dict = {
   },
 
   legal: {
-    onlyFr: "El texto legal que figura a continuación solo está disponible en francés, la única versión jurídicamente vinculante.",
+    onlyFr: "Las páginas legales solo están disponibles en francés, la única versión jurídicamente vinculante.",
   },
 };

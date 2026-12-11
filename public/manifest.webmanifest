@@ -1,4 +1,7 @@
 {
+  "id": "/",
+  "lang": "fr",
+  "dir": "ltr",
   "name": "Kreate · Design Tool by KAYZEN",
   "short_name": "Kreate",
   "description": "Générateur DESIGN.md gratuit et open source.",

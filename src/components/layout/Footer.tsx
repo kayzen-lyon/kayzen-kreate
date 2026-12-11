@@ -162,7 +162,7 @@ export const Footer = () => {
         {/* 3. Barre légale */}
         <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-4 md:flex-row md:items-center md:justify-between">
           <div className="grid gap-1 text-xs text-white/75">
-            <p>{f.rights(2026)}</p>
+            <p>{f.rights(new Date().getFullYear())}</p>
             <p lang={locale.hreflang}>{f.independent}</p>
           </div>
           <ul className="flex flex-wrap items-center gap-x-5">

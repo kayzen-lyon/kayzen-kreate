@@ -31,7 +31,17 @@ const fileName = (host: string, file: keyof GeneratedFiles) => (file === "DESIGN
 
 /** Messages d'erreur du serveur et du mode local, dans la langue de la page. */
 const describe = (g: Dict["gen"], status: number, raw?: string) => {
-  if (raw?.startsWith("local:")) return raw === "local:timeout" ? g.localTimeout : raw === "local:empty" ? g.localEmpty : g.localUnreadable;
+  if (raw?.startsWith("local:")) {
+    const byCode: Record<string, string> = {
+      "local:timeout": g.localTimeout,
+      "local:empty": g.localEmpty,
+      "local:blocked": g.invalid,
+      "local:upstream": g.localUpstream,
+      "local:not-html": g.localNotHtml,
+      "local:too-big": g.localTooBig,
+    };
+    return byCode[raw] ?? g.localUnreadable;
+  }
   if (status === 429) return g.rateLimited;
   if (status === 400) return g.invalid;
   if (status === 504) return g.localTimeout;
@@ -64,7 +74,8 @@ export const useGenerator = () => {
         u.hash = "resultat";
         window.history.replaceState(null, "", u);
         requestAnimationFrame(() => {
-          resultRef.current?.focus({ preventScroll: true });
+          // Le focus va sur le titre du résultat (nommé), pas sur le conteneur.
+          (document.getElementById("result-title") ?? resultRef.current)?.focus({ preventScroll: true });
           resultRef.current?.scrollIntoView({ behavior: document.documentElement.classList.contains("reduce-motion") ? "auto" : "smooth", block: "start" });
         });
       };
@@ -133,7 +144,7 @@ export const GeneratorForm = ({ gen }: { gen: Gen }) => {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    void run(url);
+    if (!loading) void run(url);
   };
 
   const paste = async () => {
@@ -179,7 +190,7 @@ export const GeneratorForm = ({ gen }: { gen: Gen }) => {
               <span className="hidden md:inline">{g.paste}</span>
             </button>
           )}
-          <KzButton type="submit" disabled={loading} aria-busy={loading} className="gen-submit">
+          <KzButton type="submit" aria-disabled={loading || undefined} aria-busy={loading} className="gen-submit">
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> {g.loading}
@@ -195,7 +206,7 @@ export const GeneratorForm = ({ gen }: { gen: Gen }) => {
         <p className="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm text-kz-muted">
           <span>{g.examples}</span>
           {EXAMPLES.slice(0, 4).map((ex) => (
-            <button key={ex} type="button" className="gen-chip" onClick={() => void run(ex)} disabled={loading}>
+            <button key={ex} type="button" className="gen-chip" onClick={() => !loading && void run(ex)} aria-disabled={loading || undefined}>
               {ex}
             </button>
           ))}
@@ -210,7 +221,7 @@ export const GeneratorForm = ({ gen }: { gen: Gen }) => {
             </p>
             <ol className="flex flex-wrap gap-x-4 gap-y-1 font-kz-mono text-kz-label" aria-hidden="true">
               {g.stages.map((s, i) => (
-                <li key={s} className={i < stage ? "text-kz-muted line-through decoration-kz-line-strong" : i === stage ? "text-foreground" : "text-kz-muted opacity-60"}>
+                <li key={s} className={i < stage ? "text-kz-muted line-through decoration-kz-line-strong" : i === stage ? "font-semibold text-foreground" : "text-kz-muted"}>
                   {String(i + 1).padStart(2, "0")} {s}
                 </li>
               ))}
@@ -219,7 +230,7 @@ export const GeneratorForm = ({ gen }: { gen: Gen }) => {
           </div>
         )}
         {state.status === "error" && (
-          <p id={`${id}-error`} role="alert" className="rounded-kz-md border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+          <p id={`${id}-error`} className="rounded-kz-md border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
             {state.message}
           </p>
         )}
@@ -231,7 +242,7 @@ export const GeneratorForm = ({ gen }: { gen: Gen }) => {
 export const GeneratorResult = ({ gen }: { gen: Gen }) => {
   if (gen.state.status !== "done") return null;
   return (
-    <div ref={gen.resultRef} id="resultat" tabIndex={-1} className="scroll-mt-[calc(var(--topbanner-h)+var(--header-h)+16px)] outline-none">
+    <div ref={gen.resultRef} id="resultat" className="scroll-mt-[calc(var(--topbanner-h)+var(--header-h)+16px)] outline-none">
       <Result result={gen.state.result} />
     </div>
   );
@@ -291,7 +302,7 @@ const Result = ({ result }: { result: ExtractResult }) => {
             {result.cached ? ` · ${r.cached}` : ""}
             {tokens.source.engine.includes("local") ? ` · ${r.local}` : ""} · {tokens.source.extractedAt}
           </KzEyebrow>
-          <h2 id="result-title" className="mt-3 font-kz-display text-kz-title">
+          <h2 id="result-title" tabIndex={-1} className="mt-3 font-kz-display text-kz-title outline-none">
             {host}
           </h2>
           <p className="mt-1 text-sm text-kz-muted">{r.counts(Object.keys(tokens.colors).length, Object.keys(tokens.typography).length, Object.keys(tokens.components).length)}</p>
@@ -325,7 +336,7 @@ const Result = ({ result }: { result: ExtractResult }) => {
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {Object.entries(tokens.colors).map(([name, value]) => (
             <li key={name}>
-              <button type="button" className="swatch group w-full overflow-hidden rounded-xl border border-border text-left" onClick={async () => (await copyText(value)) && flashHex(value)} aria-label={hex === value ? r.copiedHex(value) : r.copyHex(value)}>
+              <button type="button" className="swatch group w-full overflow-hidden rounded-xl border border-border text-left" onClick={async () => (await copyText(value)) && flashHex(value)} aria-label={`${name} : ${hex === value ? r.copiedHex(value) : r.copyHex(value)}`}>
                 <span className="block h-16" style={{ background: value }} />
                 <span className="flex items-center justify-between gap-2 px-3 py-2">
                   <span>

@@ -105,7 +105,8 @@ const MegaPanel = ({ tab, setTab, onNavigate }: { tab: Tab; setTab: (t: Tab) => 
   return (
     <div id="mega-panel" className="mega-menu-active absolute inset-x-0 top-full hidden border-b border-border bg-background shadow-e4 lg:block">
       <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-6 py-8">
-        <div role="tablist" aria-orientation="vertical" aria-label={t.mega.label} className="col-span-3 grid content-start gap-1" onKeyDown={onKey}>
+        <div className="col-span-3 grid content-start">
+          <div role="tablist" aria-orientation="vertical" aria-label={t.mega.label} className="grid content-start gap-1" onKeyDown={onKey}>
           {TABS.map((k) => (
             <button
               key={k}
@@ -126,6 +127,7 @@ const MegaPanel = ({ tab, setTab, onNavigate }: { tab: Tab; setTab: (t: Tab) => 
               <ArrowRight className={`h-4 w-4 transition-[opacity,transform] duration-200 ${tab === k ? "translate-x-0 text-primary opacity-100" : "-translate-x-1 opacity-0"}`} aria-hidden="true" />
             </button>
           ))}
+          </div>
           <p className="mt-4 border-t border-border px-4 pt-4 text-sm text-muted-foreground">{t.mega.footerNote}</p>
         </div>
 
@@ -212,6 +214,7 @@ export const Header = () => {
   const { hidden, scrolled } = useHideOnScroll(mega || mobile);
   const closeTimer = useRef<number | undefined>(undefined);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
   // Le survol ouvre le menu juste avant le clic : ce clic ne doit pas le refermer.
   const hoverOpenedAt = useRef(0);
 
@@ -231,16 +234,32 @@ export const Header = () => {
     if (!mega && !mobile) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
+      // Le bouton « Explorer » est masqué sous 1024 px : rendre le focus au burger.
+      (mobile ? burgerRef : triggerRef).current?.focus();
       setMega(false);
       setMobile(false);
-      triggerRef.current?.focus();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [mega, mobile]);
 
+  // Passé à 1024 px (rotation, redimensionnement), le menu mobile est masqué : on le ferme.
   useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => mq.matches && setMobile(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  // Menu mobile ouvert : la page dessous ne défile plus et sort du parcours au clavier.
+  useEffect(() => {
+    const behind = [document.getElementById("contenu"), document.querySelector("footer")].filter((el): el is HTMLElement => !!el);
     document.body.style.overflow = mobile ? "hidden" : "";
+    behind.forEach((el) => el.toggleAttribute("inert", mobile));
+    return () => {
+      document.body.style.overflow = "";
+      behind.forEach((el) => el.removeAttribute("inert"));
+    };
   }, [mobile]);
 
   const onBlur = (e: FocusEvent<HTMLElement>) => {
@@ -309,6 +328,7 @@ export const Header = () => {
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
           <button
+            ref={burgerRef}
             type="button"
             className="flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors duration-150 hover:bg-muted lg:hidden"
             onClick={() => setMobile((v) => !v)}

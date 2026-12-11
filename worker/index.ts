@@ -74,6 +74,17 @@ const capture = async (env: Env, url: string): Promise<RawCapture> => {
     const ua = await browser.userAgent();
     await page.setUserAgent(`${ua} ${USER_AGENT_SUFFIX}`);
     await page.setViewport({ width: 1440, height: 900 });
+    // Revalide chaque navigation (redirections HTTP ou JavaScript comprises) :
+    // sans cela, un site public pourrait renvoyer le navigateur vers une adresse interne.
+    await page.setRequestInterception(true);
+    page.on("request", (req) => {
+      if (req.isInterceptResolutionHandled()) return;
+      if (req.isNavigationRequest() && !checkUrl(req.url()).ok) {
+        void req.abort("blockedbyclient");
+        return;
+      }
+      void req.continue();
+    });
     const res = await page.goto(url, { waitUntil: "networkidle2", timeout: 30_000 });
     if (!res) throw new Error("Le site n'a pas répondu.");
     if (res.status() >= 400) throw new Error(`Le site a répondu ${res.status()}.`);
@@ -123,6 +134,27 @@ const extract = async (env: Env, url: string, ip: string): Promise<Response> => 
 
 const MAX_HTML_BYTES = 3_000_000;
 
+/**
+ * Coupe un corps de réponse au-delà de `max` octets. L'en-tête content-length
+ * ne suffit pas : une réponse envoyée par morceaux (chunked) n'en a pas.
+ */
+const capBody = (body: ReadableStream<Uint8Array> | null, max: number): ReadableStream<Uint8Array> | null => {
+  if (!body) return null;
+  let seen = 0;
+  return body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        seen += chunk.byteLength;
+        if (seen > max) {
+          controller.error(new Error("Réponse trop lourde."));
+          return;
+        }
+        controller.enqueue(chunk);
+      },
+    }),
+  );
+};
+
 /** Suit les redirections à la main pour revalider chaque destination. */
 const fetchPublic = async (start: string): Promise<Response> => {
   let url = start;
@@ -149,21 +181,23 @@ const fetchPublic = async (start: string): Promise<Response> => {
  * iframe de ce site (Sec-Fetch-Dest / Sec-Fetch-Site).
  */
 const renderForLocal = async (request: Request, raw: string | null): Promise<Response> => {
-  const plain = (msg: string, status: number) => new Response(msg, { status, headers: { "content-type": "text/plain; charset=utf-8", ...SECURITY_HEADERS } });
+  // Codes `local:*` traduits par l'interface ; l'iframe du site doit pouvoir les lire (frame-ancestors 'self').
+  const plain = (msg: string, status: number) =>
+    new Response(msg, { status, headers: { "content-type": "text/plain; charset=utf-8", ...SECURITY_HEADERS, "content-security-policy": "default-src 'none'; frame-ancestors 'self'" } });
   if (request.headers.get("sec-fetch-dest") !== "iframe" || request.headers.get("sec-fetch-site") !== "same-origin") {
     return plain("Cette adresse ne sert qu'à l'outil d'analyse.", 403);
   }
   const check = checkUrl(raw);
-  if (!check.ok) return plain(check.error, 400);
+  if (!check.ok) return plain("local:blocked", 400);
   let res: Response;
   try {
     res = await fetchPublic(check.url);
-  } catch (err) {
-    return plain(err instanceof Error ? err.message : "Site injoignable.", 502);
+  } catch {
+    return plain("local:upstream", 502);
   }
-  if (!res.ok) return plain(`Le site a répondu ${res.status}.`, 502);
-  if (!/text\/html|application\/xhtml/.test(res.headers.get("content-type") ?? "")) return plain("Cette adresse ne renvoie pas une page HTML.", 415);
-  if (Number(res.headers.get("content-length") ?? 0) > MAX_HTML_BYTES) return plain("Page trop lourde.", 413);
+  if (!res.ok) return plain("local:upstream", 502);
+  if (!/text\/html|application\/xhtml/.test(res.headers.get("content-type") ?? "")) return plain("local:not-html", 415);
+  if (Number(res.headers.get("content-length") ?? 0) > MAX_HTML_BYTES) return plain("local:too-big", 413);
   const finalUrl = res.headers.get("x-final-url") ?? check.url;
   const origin = new URL(request.url).origin;
   const out = new HTMLRewriter()
@@ -190,7 +224,7 @@ const renderForLocal = async (request: Request, raw: string | null): Promise<Res
     .on("noscript", { element: (el) => void el.removeAndKeepContent() })
     .on("[srcdoc]", { element: (el) => void el.removeAttribute("srcdoc") })
     .on("head", { element: (el) => void el.prepend(`<base href="${finalUrl.replace(/"/g, "&quot;")}">`, { html: true }) })
-    .transform(new Response(res.body, { headers: { "content-type": "text/html; charset=utf-8" } }));
+    .transform(new Response(capBody(res.body, MAX_HTML_BYTES), { headers: { "content-type": "text/html; charset=utf-8" } }));
   return new Response(out.body, {
     headers: {
       "content-type": "text/html; charset=utf-8",
@@ -234,8 +268,13 @@ const proxyCss = async (request: Request, raw: string | null): Promise<Response>
       return u;
     }
   };
-  const css = (await res.text())
-    .slice(0, MAX_CSS_BYTES)
+  let text: string;
+  try {
+    text = await new Response(capBody(res.body, MAX_CSS_BYTES)).text();
+  } catch {
+    return plain("Feuille de style trop lourde.", 413);
+  }
+  const css = text
     .replace(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)["']?\s*\)?/g, (_, u: string) => `@import url("${origin}/api/css?url=${encodeURIComponent(abs(u))}")`)
     .replace(/url\(\s*(["']?)(?!data:|#|https?:\/\/[^)]*\/api\/css)([^"')]+)\1\s*\)/g, (_, q: string, u: string) => `url(${q}${abs(u)}${q})`);
   return new Response(css, {

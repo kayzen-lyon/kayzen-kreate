@@ -46,6 +46,7 @@ export const dictEn: Dict = {
   common: {
     skip: "Skip to content",
     newTab: " (new tab)",
+    noscript: "Enable JavaScript to use the generator. The source code is at https://github.com/kayzen-lyon/kayzen-kreate",
     home: "Kreate, home",
     generate: "Generate a DESIGN.md",
     readMore: "Learn more",
@@ -175,6 +176,9 @@ export const dictEn: Dict = {
     unreadable: "Unreadable server response. Please try again shortly.",
     failed: "Analysis failed.",
     localTimeout: "The page took more than 30 seconds to load.",
+    localUpstream: "The site could not be loaded (error or access denied).",
+    localNotHtml: "This address does not return an HTML page.",
+    localTooBig: "The page is too heavy for local mode (over 3 MB).",
     localUnreadable: "Unreadable page.",
     localEmpty: "The page shows almost nothing without JavaScript, so local mode cannot measure it. Try again tomorrow with the remote browser.",
     result: {
@@ -473,6 +477,6 @@ export const dictEn: Dict = {
   },
 
   legal: {
-    onlyFr: "The legal text below is available in French only; the French version is the legally binding one.",
+    onlyFr: "Legal pages are available in French only; the French version is the legally binding one.",
   },
 };

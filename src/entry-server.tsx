@@ -94,6 +94,7 @@ export const render = (route: Route | { locale: Locale; page: "/404"; path: stri
 
   return {
     lang: locale.hreflang,
+    noscript: esc(t.common.noscript),
     head: head.join("\n    "),
     html: renderToString(<App pathname={isNotFound ? `${locale.prefix}/__404` : path} />),
   };

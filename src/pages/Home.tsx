@@ -287,11 +287,11 @@ export const Home = () => {
     <>
       <Hero gen={gen} />
       {gen.state.status === "done" && (
-        <section className="kz-surface-paper py-[var(--section-y)]" aria-label={gen.state.url}>
+        <div className="kz-surface-paper py-[var(--section-y)]">
           <div className="kz-container">
             <GeneratorResult gen={gen} />
           </div>
-        </section>
+        </div>
       )}
       <History gen={gen} />
       <Steps />

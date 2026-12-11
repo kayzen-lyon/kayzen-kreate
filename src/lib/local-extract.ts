@@ -35,8 +35,8 @@ export const extractLocally = async (url: string): Promise<ExtractResult> => {
   try {
     const doc = frame.contentDocument;
     if (!doc || !doc.body) throw new Error("local:unreadable");
-    const errorText = doc.contentType === "text/plain" ? doc.body.textContent : null;
-    if (errorText) throw new Error(errorText);
+    const errorText = doc.contentType === "text/plain" ? doc.body.textContent?.trim() : null;
+    if (errorText) throw new Error(errorText.startsWith("local:") ? errorText : "local:unreadable");
     await Promise.race([doc.fonts.ready, wait(4000)]);
     await wait(400);
     const base = collectInPage(doc);

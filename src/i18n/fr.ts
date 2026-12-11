@@ -10,10 +10,10 @@ const fr = {
       "/": {
         title: "Générateur DESIGN.md gratuit depuis une URL · Kreate",
         description:
-          "Collez l'adresse d'un site public : l'outil mesure son design system dans un vrai navigateur et écrit un DESIGN.md au format Google, des variables CSS, un thème Tailwind et des jetons DTCG. Gratuit, sans compte, licence MIT.",
+          "Collez l'adresse d'un site : l'outil mesure son design system dans un vrai navigateur et écrit un DESIGN.md (format Google), du CSS et un thème Tailwind. Gratuit.",
       },
       "/formats": {
-        title: "Les 5 formats exportés : DESIGN.md, CSS, Tailwind, DTCG, Replica · Kreate",
+        title: "5 formats : DESIGN.md, CSS, Tailwind, DTCG, Replica · Kreate",
         description: "Ce que contient chaque fichier généré, avec un extrait réel : DESIGN.md de Google, variables CSS, thème Tailwind, jetons DTCG et contexte Replica.",
       },
       "/methode": {
@@ -25,7 +25,7 @@ const fr = {
         description: "Obtenez un DESIGN.md en une requête : GET /api/design.md ou POST /api/extract, sans clé. Exemples curl, format de réponse et limites.",
       },
       "/comparatif": {
-        title: "Alternative gratuite et open source aux générateurs DESIGN.md payants · Kreate",
+        title: "Générateur DESIGN.md gratuit et open source · Kreate",
         description: "Générateurs fermés au crédit ou outil MIT sans compte : comparaison critère par critère du prix, du format, des exports et de la reproductibilité.",
       },
       "/faq": {
@@ -49,6 +49,7 @@ const fr = {
   common: {
     skip: "Aller au contenu",
     newTab: " (nouvel onglet)",
+    noscript: "Activez JavaScript pour utiliser le générateur. Le code source est sur https://github.com/kayzen-lyon/kayzen-kreate",
     home: "Kreate, accueil",
     generate: "Générer un DESIGN.md",
     readMore: "En savoir plus",
@@ -178,6 +179,9 @@ const fr = {
     unreadable: "Réponse illisible du serveur. Réessayez dans un instant.",
     failed: "Analyse impossible.",
     localTimeout: "La page a mis plus de 30 secondes à se charger.",
+    localUpstream: "Le site n'a pas pu être chargé (erreur ou accès refusé).",
+    localNotHtml: "Cette adresse ne renvoie pas une page HTML.",
+    localTooBig: "La page est trop lourde pour le mode local (plus de 3 Mo).",
     localUnreadable: "Page illisible.",
     localEmpty: "La page n'affiche presque rien sans JavaScript : le mode local ne peut pas la mesurer. Réessayez demain avec le navigateur distant.",
     result: {

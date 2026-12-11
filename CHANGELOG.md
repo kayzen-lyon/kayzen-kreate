@@ -2,6 +2,16 @@
 
 Les dates sont celles de la mise en ligne sur https://kreate.kayzen-lyon.com.
 
+## 2026-12-11 — audit et corrections
+
+- Sécurité : chaque navigation du navigateur distant est revalidée (une redirection ne peut plus viser une adresse interne) ; les pages et feuilles de style relayées sont limitées en taille même sans en-tête Content-Length ; plages d'adresses de documentation refusées.
+- Mode local : les erreurs (page non HTML, trop lourde, site injoignable) s'affichent enfin, traduites dans les quatre langues.
+- Une page 404 par langue : `/en/…`, `/es/…` et `/de/…` reçoivent une page dans la bonne langue.
+- Sélecteur de langue : depuis les pages légales (en français seulement), il mène à l'accueil de la langue choisie au lieu d'une 404.
+- Menu mobile : Échap rend le focus au bouton menu, la page dessous sort du parcours clavier, le défilement revient si la fenêtre s'élargit.
+- Générateur : le bouton garde le focus pendant l'analyse, le focus va sur le titre du résultat, erreur annoncée une seule fois, contraste des étapes corrigé, nom des pastilles de couleur complet.
+- Texte « JavaScript désactivé » traduit, titres et description de l'accueil raccourcis en français, date des pages légales corrigée, `lastmod` retiré du sitemap, manifeste avec `id` et `lang`, année du pied de page automatique.
+
 ## 2026-12-04
 
 - Design aligné sur kayzen-lyon.com : fond blanc, titres marine, orange Kayzen sur les boutons en pilule, sur-titres en capitales, bandeau et pied de page marine.

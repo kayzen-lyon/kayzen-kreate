@@ -116,7 +116,7 @@ describe("validation d'URL", () => {
   it("accepte un domaine public et ajoute https", () => {
     expect(checkUrl("exemple.fr")).toEqual({ ok: true, url: "https://exemple.fr/" });
   });
-  it.each(["http://localhost:3000", "http://127.0.0.1", "http://192.168.1.10", "file:///etc/passwd", "http://[::1]/", "http://intranet", "https://exemple.fr:8080"])("refuse %s", (u) => {
+  it.each(["http://localhost:3000", "http://127.0.0.1", "http://192.168.1.10", "file:///etc/passwd", "http://[::1]/", "http://intranet", "https://exemple.fr:8080", "http://0x7f.1", "http://203.0.113.5", "http://user:pw@exemple.fr"])("refuse %s", (u) => {
     expect(checkUrl(u).ok).toBe(false);
   });
 });

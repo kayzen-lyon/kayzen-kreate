@@ -13,9 +13,9 @@ const ssrDir = join(root, "dist-ssr");
 const { render, routes, SITE_URL } = await import(pathToFileURL(join(ssrDir, "entry-server.js")).href);
 const template = await readFile(join(dist, "index.html"), "utf8");
 
-const fill = ({ lang, head, html }) => {
+const fill = ({ lang, head, html, noscript }) => {
   if (!template.includes("<!--head-->") || !template.includes("<!--app-->")) throw new Error("index.html : repères <!--head--> ou <!--app--> absents");
-  return template.replace("__LANG__", lang).replace("<!--head-->", head).replace("<!--app-->", html);
+  return template.replace("__LANG__", lang).replace("<!--head-->", head).replace("<!--noscript-->", noscript).replace("<!--app-->", html);
 };
 
 const all = routes();
@@ -25,18 +25,23 @@ for (const route of all) {
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, fill(render(route)));
 }
-const fr = all[0].locale;
-await writeFile(join(dist, "404.html"), fill(render({ locale: fr, page: "/404", path: "/404" })));
+// Cloudflare sert le 404.html le plus proche dans l'arborescence : un par langue,
+// pour que /en/xxx reçoive une page anglaise (lang, titre et contenu cohérents).
+const locales = [...new Map(all.map((r) => [r.locale.code, r.locale])).values()];
+for (const l of locales) {
+  const dir = l.prefix ? join(dist, l.prefix.slice(1)) : dist;
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, "404.html"), fill(render({ locale: l, page: "/404", path: `${l.prefix}/404` })));
+}
 
 const site = SITE_URL;
-const today = new Date().toISOString().slice(0, 10);
 const byPage = new Map();
 for (const r of all) byPage.set(r.page, [...(byPage.get(r.page) ?? []), r]);
 const urls = all.map((r) => {
   const alts = (byPage.get(r.page) ?? []).length > 1 ? byPage.get(r.page) : [];
   const links = alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.locale.hreflang}" href="${site}${a.path}"/>`);
   if (alts.length) links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${site}${alts[0].path}"/>`);
-  return `  <url>\n    <loc>${site}${r.path}</loc>\n    <lastmod>${today}</lastmod>\n${links.join("\n")}\n  </url>`;
+  return `  <url>\n    <loc>${site}${r.path}</loc>\n${links.join("\n")}\n  </url>`;
 });
 await writeFile(
   join(dist, "sitemap.xml"),
@@ -64,4 +69,4 @@ const headers = await readFile(join(dist, "_headers"), "utf8");
 const typeRules = all.map((r) => [r.path, "  Content-Type: text/html; charset=utf-8"].join("\n")).join("\n");
 await writeFile(join(dist, "_headers"), [headers, typeRules, ""].join("\n"));
 await rm(ssrDir, { recursive: true, force: true });
-console.log(`prérendu : ${all.length} pages + 404, sitemap.xml, robots.txt, llms.txt`);
+console.log(`prérendu : ${all.length} pages + 404 par langue, sitemap.xml, robots.txt, llms.txt`);
