@@ -32,7 +32,7 @@ export const MentionsLegales = () => (
       <a href={EDITOR.phoneHref}>{EDITOR.phone}</a>, adresse électronique : <a href={`mailto:${EDITOR.email}`}>{EDITOR.email}</a>.
     </p>
     <ul>
-      <li>Forme juridique : {EDITOR.legalForm}, sans capital social ni immatriculation au RCS</li>
+      <li>Forme juridique : {EDITOR.legalForm}</li>
       <li>Siège social : {EDITOR.registeredOffice}</li>
       <li>Locaux : {EDITOR.premises}</li>
       <li>SIRET : {EDITOR.siret} · SIREN : {EDITOR.siren}</li>
