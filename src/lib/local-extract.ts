@@ -50,7 +50,7 @@ export const extractLocally = async (url: string): Promise<ExtractResult> => {
     const finalUrl = doc.querySelector("base")?.href ?? url;
     const tokens = analyze({ ...base, url: finalUrl, responsive });
     tokens.source.engine = `${ENGINE_VERSION} (local render, site scripts disabled)`;
-    tokens.gaps.unshift("Measured in local mode: the page was rendered without its JavaScript, so content built by scripts is missing.");
+    tokens.gaps.unshift("Measured in local mode: the page was rendered without its JavaScript, so content built by scripts and script-driven animations are missing.");
     return { tokens, files: renderAll(tokens), cached: false };
   } finally {
     frame.remove();

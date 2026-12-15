@@ -3,9 +3,10 @@
  * donne toujours le même fichier.
  */
 import { composite, contrast, distance, hsl, parseColor, toHex, type Rgba } from "./color";
+import { buildMotion } from "./motion";
 import type { ContrastCheck, DesignTokens, RawCapture, RawNode, TypeToken } from "./types";
 
-export const ENGINE_VERSION = "kayzen-kreate/0.1";
+export const ENGINE_VERSION = "kayzen-kreate/0.2";
 
 const WHITE: Rgba = { r: 255, g: 255, b: 255, a: 1 };
 const px = (v: string) => parseFloat(v) || 0;
@@ -389,6 +390,7 @@ export const analyze = (capture: RawCapture, now = new Date()): DesignTokens => 
   const shadows = buildShadows(nodes);
   const components = buildComponents(nodes, palette, typography, rounded, shadows);
   const contrastChecks = buildContrast(palette);
+  const motion = capture.motion ? buildMotion(capture.motion) : undefined;
 
   const gaps: string[] = [];
   if (!palette.colors.primary) gaps.push("No saturated call-to-action colour was found; `primary` is missing.");
@@ -396,7 +398,13 @@ export const analyze = (capture: RawCapture, now = new Date()): DesignTokens => 
   if (!Object.keys(typography).some((k) => k.startsWith("body"))) gaps.push("No paragraph text was measured; body styles are missing.");
   if (capture.mediaWidths.length === 0) gaps.push("Media queries were unreadable (cross-origin stylesheets); breakpoints come from viewport sampling only.");
   if (contrastChecks.some((c) => !c.aa && c.fg !== "primary")) gaps.push("Some text pairs fail WCAG AA (4.5:1); see the Accessibility section.");
-  gaps.push("Hover, focus, disabled and error states are not measured: only the resting state of each element is read.");
+  if (motion) {
+    gaps.push("Hover, active and focus states come from the CSS rules that declare them, not from rendered states; disabled and error states are not measured.");
+    gaps.push("Motion is read at rest: transitions declared only inside a hover rule, or animations started later by scripts, may be missing.");
+    if (motion.review.some((f) => f.level === "warn")) gaps.push("The motion review raised warnings; see the Motion section.");
+  } else {
+    gaps.push("Hover, focus, disabled and error states are not measured: only the resting state of each element is read.");
+  }
   gaps.push("Single page analysed: other templates of the site may use additional styles.");
 
   return {
@@ -422,6 +430,7 @@ export const analyze = (capture: RawCapture, now = new Date()): DesignTokens => 
     mediaWidths: capture.mediaWidths,
     rootVars: capture.rootVars,
     contrast: contrastChecks,
+    motion,
     gaps,
   };
 };

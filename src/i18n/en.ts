@@ -212,6 +212,7 @@ export const dictEn: Dict = {
       copyFailed: "Copy blocked: use Download",
       dl: "Download",
       gaps: "Limits of this measurement",
+      motion: "Motion", motionTokens: "Measured durations and curves", motionNone: "No duration or curve measured.", motionReview: "Motion review", motionSource: "Automatic checks based on Emil Kowalski's animation standards (MIT).", level: { warn: "Fix", info: "Note", pass: "Passed" },
       labels: { "DESIGN.md": "DESIGN.md", "tokens.css": "CSS variables", "tailwind.theme.js": "Tailwind theme", "tokens.json": "DTCG tokens", "DESIGN-SYSTEM.md": "Replica context" },
     },
   },

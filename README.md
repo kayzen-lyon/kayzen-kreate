@@ -8,13 +8,13 @@ En ligne : https://kreate.kayzen-lyon.com
 
 | Fichier | Contenu |
 |---|---|
-| `DESIGN.md` | Front matter YAML (couleurs, typographie, arrondis, espacements, composants) et sections Overview, Colors, Typography, Layout, Elevation, Shapes, Components, Accessibility, Do's and Don'ts, Known gaps |
+| `DESIGN.md` | Front matter YAML (couleurs, typographie, arrondis, espacements, composants, mouvement) et sections Overview, Colors, Typography, Layout, Elevation, Shapes, Motion, Components, Accessibility, Do's and Don'ts, Known gaps |
 | `tokens.css` | Variables CSS |
 | `tailwind.theme.js` | Thème Tailwind |
 | `tokens.json` | Jetons au format DTCG |
 | `DESIGN-SYSTEM.md` | Contexte pour Replica |
 
-L'analyse est déterministe, sans modèle d'IA : regroupement des couleurs et attribution des rôles, échelle typographique, unité d'espacement, ombres, composants, rapports de contraste WCAG. Chaque fichier liste aussi ce que la mesure n'a pas pu voir.
+L'analyse est déterministe, sans modèle d'IA : regroupement des couleurs et attribution des rôles, échelle typographique, unité d'espacement, ombres, composants, rapports de contraste WCAG, durées et courbes d'animation avec une revue du mouvement (d'après les standards d'Emil Kowalski). Chaque fichier liste aussi ce que la mesure n'a pas pu voir.
 
 ## Deux modes de mesure
 

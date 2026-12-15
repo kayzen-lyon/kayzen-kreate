@@ -2,6 +2,14 @@
 
 Les dates sont celles de la mise en ligne sur https://kreate.kayzen-lyon.com.
 
+## Non publié — mouvement (moteur 0.2)
+
+- Mesure du mouvement : transitions (propriété, durée, courbe, délai, type d'élément), animations CSS et leurs `@keyframes`, animations lancées par script (Web Animations API), dégradés, règles `:hover` / `:active` / `:focus-visible`, présence de `prefers-reduced-motion`, `scroll-behavior`.
+- Nouveaux jetons `motion.duration.*` et `motion.easing.*` dans DESIGN.md, `tokens.css` (`--duration-*`, `--ease-*`), le thème Tailwind (`transitionDuration`, `transitionTimingFunction`), les jetons DTCG (`duration`, `cubicBezier`) et le contexte Replica.
+- Section « Motion » dans DESIGN.md, avec une revue automatique d'après les standards d'animation d'Emil Kowalski : courbes ease-in, durées au-delà de 300 ms sur les éléments interactifs, `transition: all`, propriétés de mise en page animées, `scale(0)`, absence de `prefers-reduced-motion`, retour au clic, délais.
+- Bloc « Mouvement » dans le résultat du générateur, en quatre langues.
+- Version du moteur passée à 0.2 : les résultats gardés en cache sont recalculés.
+
 ## 2026-12-11 — audit et corrections
 
 - Sécurité : chaque navigation du navigateur distant est revalidée (une redirection ne peut plus viser une adresse interne) ; les pages et feuilles de style relayées sont limitées en taille même sans en-tête Content-Length ; plages d'adresses de documentation refusées.
