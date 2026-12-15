@@ -261,7 +261,7 @@ export const Comparatif = () => {
       <PageHead eyebrow={c.eyebrow} title={c.title} lede={c.lede} />
       <section className="kz-surface-paper py-[var(--section-y)]" aria-label={c.eyebrow}>
         <div className="kz-container grid gap-6">
-          <div className="overflow-x-auto rounded-[20px] border border-border bg-card">
+          <div className="overflow-x-auto rounded-[20px] border border-border bg-card" role="region" aria-label={c.caption} tabIndex={0}>
             <table className="w-full min-w-[620px] text-left text-sm">
               <caption className="sr-only">{c.caption}</caption>
               <thead>
@@ -304,7 +304,7 @@ export const Faq = () => {
   return (
     <>
       <PageHead eyebrow={f.eyebrow} title={f.title} />
-      <section className="kz-surface-paper py-[var(--section-y)]" aria-label={f.title}>
+      <section className="kz-surface-paper py-[var(--section-y)]">
         <div className="kz-container grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <KzFaq items={f.items.map((x) => ({ q: x.q, a: <p>{x.a}</p> }))} />

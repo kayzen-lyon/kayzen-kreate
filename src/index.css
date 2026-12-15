@@ -225,6 +225,13 @@
     @apply border-border;
   }
 
+  /* Reflow WCAG 1.4.10 : une grille sans gabarit déclaré garde une colonne qui
+     peut rétrécir. Sans cela, un bloc de code large élargissait la colonne
+     au-delà de l'écran à 375 px. Les utilitaires grid-cols-* gardent la main. */
+  :where(.grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   html {
     font-size: 100%;
     -webkit-text-size-adjust: 100%;

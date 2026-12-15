@@ -20,7 +20,7 @@ export const Gallery = () => {
   return (
     <>
       <PageHead eyebrow={g.eyebrow} title={g.title} lede={g.lede} />
-      <section className="kz-surface-paper py-[var(--section-y)]" aria-label={g.title}>
+      <section className="kz-surface-paper py-[var(--section-y)]">
         <ol className="kz-container grid gap-6">
           {GALLERY.map((s, i) => (
             <li key={s.url}>
@@ -135,7 +135,7 @@ const Compare = () => {
           {select(b, setB, c.b, "b")}
         </div>
         {A && B && (
-          <div className="overflow-x-auto rounded-[20px] border border-border bg-card">
+          <div className="overflow-x-auto rounded-[20px] border border-border bg-card" role="region" aria-label={c.caption} tabIndex={0}>
             <table className="w-full min-w-[36rem] text-sm">
               <caption className="sr-only">{c.caption}</caption>
               <thead>
