@@ -74,11 +74,12 @@ export const render = (route: Route | { locale: Locale; page: "/404"; path: stri
       { "@type": "Organization", "@id": `${SITE_URL}/#editor`, name: EDITOR.name, url: EDITOR.website, email: EDITOR.email, sameAs: [REPO_URL] },
     );
   }
-  if (page === "/faq") {
+  // L'accueil affiche les 5 premières questions : le balisage porte exactement les mêmes.
+  if (page === "/faq" || page === "/") {
     graph.push({
       "@type": "FAQPage",
       inLanguage: locale.hreflang,
-      mainEntity: t.faq.items.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
+      mainEntity: (page === "/" ? t.faq.items.slice(0, 5) : t.faq.items).map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
     });
   }
   if (page !== "/" && !isNotFound) {
