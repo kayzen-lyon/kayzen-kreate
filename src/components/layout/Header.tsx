@@ -6,7 +6,7 @@
  *   traverser l'espace), au clavier il suit le modèle des onglets ARIA ;
  * - sur mobile, les mêmes rubriques s'empilent dans un panneau plein écran.
  */
-import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FocusEvent } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { useI18n, useHref } from "@/i18n";
 import { useTheme } from "@/lib/theme";
@@ -40,7 +40,7 @@ export const TopBanner = () => {
   const { t, locale } = useI18n();
   const b = t.banner;
   const promoActive = isPromoActive();
-  const end = new Intl.DateTimeFormat(locale.hreflang, { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Paris" }).format(new Date(`${PROMO.endsOn}T12:00:00Z`));
+  const end = useMemo(() => new Intl.DateTimeFormat(locale.hreflang, { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Paris" }).format(new Date(`${PROMO.endsOn}T12:00:00Z`)), [locale.hreflang]);
   return (
     <aside className="kz-surface-ink fixed inset-x-0 top-0 z-[60] flex h-[var(--topbanner-h)] items-center overflow-hidden max-[359.98px]:hidden" aria-label={b.label}>
       <div className="mx-auto flex w-full max-w-7xl items-center justify-center gap-3 px-4 text-xs sm:px-6 md:text-sm">

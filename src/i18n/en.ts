@@ -7,7 +7,7 @@ export const dictEn: Dict = {
       "/": {
         title: "Free DESIGN.md generator from any URL · Kreate",
         description:
-          "Free DESIGN.md generator: paste a public URL and get its design system, measured in a real browser, as DESIGN.md, CSS, Tailwind and DTCG tokens. No account.",
+          "Free DESIGN.md generator: paste a public URL and get its design system, measured in a real browser, as DESIGN.md, CSS, Tailwind and DTCG tokens.",
       },
       "/formats": {
         title: "Formats: DESIGN.md, CSS, Tailwind, DTCG · Kreate",
@@ -34,7 +34,7 @@ export const dictEn: Dict = {
         description: "The generator is released under the MIT license. Read the code, report an issue, suggest an improvement or deploy your own instance on Cloudflare.",
       },
       "/galerie": {
-        title: "Gallery of measured design systems: Stripe, Linear, GOV.UK… · Kreate",
+        title: "Gallery of measured design systems: Stripe, Linear… · Kreate",
         description: "Palettes, fonts and contrast of six well-known sites, measured in a real browser with the tool's engine. Compare two sites side by side.",
       },
       "/mentions-legales": { title: "Legal notice · Kreate", description: "Publisher, host and license of the Kreate website." },

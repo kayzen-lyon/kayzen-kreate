@@ -7,7 +7,7 @@ export const dictDe: Dict = {
       "/": {
         title: "Kostenloser DESIGN.md-Generator für jede URL · Kreate",
         description:
-          "Kostenloser DESIGN.md-Generator: URL einfügen, das Design-System wird im echten Browser gemessen und als DESIGN.md, CSS, Tailwind und DTCG-Tokens ausgegeben.",
+          "Kostenloser DESIGN.md-Generator: URL einfügen, Design-System im echten Browser messen lassen und als DESIGN.md, CSS, Tailwind und DTCG-Tokens erhalten.",
       },
       "/formats": {
         title: "Exportformate: DESIGN.md, CSS, Tailwind, DTCG · Kreate",
@@ -15,7 +15,7 @@ export const dictDe: Dict = {
       },
       "/methode": {
         title: "So wird das Design-System gemessen · Kreate",
-        description: "Echter Browser, berechnete Styles, vier Bildschirmbreiten, deterministische Analyse ohne Sprachmodell: wie das Tool eine Website misst und was es nicht sieht.",
+        description: "Echter Browser, berechnete Styles, vier Bildschirmbreiten, Analyse ohne Sprachmodell: wie das Tool eine Website misst und was es nicht sieht.",
       },
       "/api": {
         title: "DESIGN.md-API für KI-Agenten und Skripte · Kreate",
@@ -34,8 +34,8 @@ export const dictDe: Dict = {
         description: "Der Generator steht unter MIT-Lizenz. Lesen Sie den Code, melden Sie ein Problem, schlagen Sie eine Verbesserung vor oder hosten Sie ihn auf Cloudflare.",
       },
       "/galerie": {
-        title: "Galerie gemessener Design Systems: Stripe, Linear, GOV.UK… · Kreate",
-        description: "Paletten, Schriften und Kontraste von sechs bekannten Websites, gemessen in einem echten Browser mit der Engine des Tools. Vergleichen Sie zwei Websites nebeneinander.",
+        title: "Galerie gemessener Design Systems: Stripe, Linear… · Kreate",
+        description: "Paletten, Schriften und Kontraste von sechs bekannten Websites, gemessen in einem echten Browser mit der Engine des Tools. Zwei Websites im Vergleich.",
       },
       "/mentions-legales": { title: "Impressum · Kreate", description: "Herausgeber, Hoster und Lizenz der Website Kreate." },
       "/confidentialite": { title: "Datenschutzerklärung · Kreate", description: "Von Kreate verarbeitete Daten: die analysierte URL, ein 7-Tage-Cache, keine Cookies und keine Reichweitenmessung." },

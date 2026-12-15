@@ -10,15 +10,15 @@ const fr = {
       "/": {
         title: "Générateur DESIGN.md gratuit depuis une URL · Kreate",
         description:
-          "Collez l'adresse d'un site : l'outil mesure son design system dans un vrai navigateur et écrit un DESIGN.md (format Google), du CSS et un thème Tailwind. Gratuit.",
+          "Collez l'adresse d'un site : l'outil mesure son design system dans un vrai navigateur et écrit un DESIGN.md (format Google), du CSS et un thème Tailwind.",
       },
       "/formats": {
         title: "5 formats : DESIGN.md, CSS, Tailwind, DTCG, Replica · Kreate",
         description: "Ce que contient chaque fichier généré, avec un extrait réel : DESIGN.md de Google, variables CSS, thème Tailwind, jetons DTCG et contexte Replica.",
       },
       "/methode": {
-        title: "Méthode de mesure : comment le design system est extrait · Kreate",
-        description: "Navigateur réel, styles calculés, quatre largeurs d'écran, analyse déterministe sans modèle de langage : comment l'outil mesure un site et ce qu'il ne voit pas.",
+        title: "Méthode de mesure : comment le design system est lu · Kreate",
+        description: "Navigateur réel, styles calculés, quatre largeurs d'écran, analyse sans modèle de langage : comment l'outil mesure un site et ce qu'il ne voit pas.",
       },
       "/api": {
         title: "API DESIGN.md pour agents IA et scripts · Kreate",
@@ -37,7 +37,7 @@ const fr = {
         description: "Le générateur est publié sous licence MIT. Lisez le code, signalez un problème, proposez une amélioration ou déployez votre instance sur Cloudflare.",
       },
       "/galerie": {
-        title: "Galerie de design systems mesurés : Stripe, Linear, GOV.UK… · Kreate",
+        title: "Galerie de design systems : Stripe, Linear, GOV.UK… · Kreate",
         description: "Palettes, polices et contrastes de six sites connus, mesurés dans un vrai navigateur avec le moteur de l'outil. Comparez deux sites côte à côte.",
       },
       "/mentions-legales": { title: "Mentions légales · Kreate", description: "Éditeur, hébergeur et licence du site Kreate." },
