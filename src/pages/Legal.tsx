@@ -1,15 +1,13 @@
 /**
  * Pages légales, rédigées d'après les modèles du skill eu-web-compliance
- * (templates/consumer/legal-notice-fr.md, bloc B « entrepreneur individuel »,
- * et templates/privacy-policy.md). Les valeurs entre crochets n'ont pas été
- * fournies par l'éditeur : elles restent visibles tant qu'il ne les a pas
- * confirmées. Ne jamais les remplacer par une valeur supposée.
+ * (legal-notice-fr, bloc « entrepreneur individuel », et privacy-policy).
+ * Les faits viennent de src/lib/site.ts.
  */
 import type { ReactNode } from "react";
 import { KzEyebrow } from "@/components/kz";
-import { EDITOR, HOST, REPO_URL, SITE_URL } from "@/lib/site";
+import { EDITOR, HOST, REGISTRAR, REPO_URL, SITE_URL } from "@/lib/site";
 
-const UPDATED = "5 décembre 2026";
+const UPDATED = "15 décembre 2026";
 
 const Page = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="kz-surface-base py-[var(--section-y)]" aria-labelledby="legal-title">
@@ -34,13 +32,21 @@ export const MentionsLegales = () => (
       <a href={EDITOR.phoneHref}>{EDITOR.phone}</a>, adresse électronique : <a href={`mailto:${EDITOR.email}`}>{EDITOR.email}</a>.
     </p>
     <ul>
-      <li>SIRET : {EDITOR.siret}</li>
+      <li>Forme juridique : {EDITOR.legalForm}, sans capital social ni immatriculation au RCS</li>
+      <li>Siège social : {EDITOR.registeredOffice}</li>
+      <li>Locaux : {EDITOR.premises}</li>
+      <li>SIRET : {EDITOR.siret} · SIREN : {EDITOR.siren}</li>
+      <li>Code APE : {EDITOR.ape}</li>
+      <li>{EDITOR.vat}</li>
     </ul>
     <h2>Directeur de la publication</h2>
     <p>{EDITOR.director}</p>
     <h2>Hébergeur</h2>
     <p>
       Le site est hébergé par {HOST.name}, {HOST.address}, téléphone : {HOST.phone}.
+    </p>
+    <p>
+      Le nom de domaine et sa zone DNS sont gérés par {REGISTRAR.name}, {REGISTRAR.address}, téléphone : {REGISTRAR.phone} (<a href={REGISTRAR.website}>ionos.fr</a>).
     </p>
     <h2>Données personnelles</h2>
     <p>
