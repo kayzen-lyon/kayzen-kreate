@@ -3,7 +3,7 @@
   "project_name": "Kreate — générateur DESIGN.md gratuit et open source",
   "updated": "2026-12-03",
   "operator": {
-    "type": { "value": "individual", "basis": "inferred", "note": "Éditeur : Tarek BELHADJ, entrepreneur individuel (Kayzen Web), d'après src/lib/constants.ts du site Kayzen" },
+    "type": { "value": "individual", "basis": "inferred", "note": "Éditeur : Tarek BELHADJ, entrepreneur individuel (KAYZEN), d'après src/lib/constants.ts du site Kayzen" },
     "activity_kind": { "value": "commercial", "basis": "assumed", "note": "Outil gratuit, mais publié par une entreprise sous son nom : lecture protectrice" },
     "country_of_establishment": { "value": "FR", "basis": "inferred", "note": "Siège à Lyon" },
     "regulated_sector": { "value": false, "basis": "inferred", "note": "Outil d'analyse de styles web" }
