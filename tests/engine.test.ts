@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { analyze } from "../src/engine/analyze";
 import { contrast, parseColor, toHex } from "../src/engine/color";
+import { classifyEasing, reviewMotion } from "../src/engine/motion";
 import { renderAll } from "../src/engine/render";
 import type { RawCapture, RawNode, RawStyle } from "../src/engine/types";
 import { checkUrl } from "../src/engine/validate-url";
@@ -118,5 +119,70 @@ describe("validation d'URL", () => {
   });
   it.each(["http://localhost:3000", "http://127.0.0.1", "http://192.168.1.10", "file:///etc/passwd", "http://[::1]/", "http://intranet", "https://exemple.fr:8080", "http://0x7f.1", "http://203.0.113.5", "http://user:pw@exemple.fr"])("refuse %s", (u) => {
     expect(checkUrl(u).ok).toBe(false);
+  });
+});
+
+describe("mouvement", () => {
+  const motion: NonNullable<RawCapture["motion"]> = {
+    transitions: [
+      { property: "background-color", durationMs: 150, delayMs: 0, easing: "ease", target: "button", count: 6 },
+      { property: "transform", durationMs: 200, delayMs: 0, easing: "cubic-bezier(0.23, 1, 0.32, 1)", target: "button", count: 4 },
+      { property: "all", durationMs: 500, delayMs: 0, easing: "ease-in", target: "link", count: 3 },
+      { property: "height", durationMs: 300, delayMs: 0, easing: "ease-in-out", target: "other", count: 1 },
+    ],
+    animations: [{ name: "pop", durationMs: 400, easing: "ease-out", iterations: "infinite", target: "other", count: 1 }],
+    keyframes: [{ name: "pop", css: "@keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }" }],
+    gradients: [{ value: "linear-gradient(90deg, rgb(255, 0, 0), rgb(0, 0, 255))", count: 2 }],
+    stateRules: [{ state: "hover", selector: ".btn:hover", declarations: "background-color: red;" }],
+    reducedMotion: false,
+    scripted: [],
+    scrollBehavior: "smooth",
+  };
+  const t = analyze({ ...capture, motion }, new Date("2026-12-03"));
+
+  it("classe les courbes", () => {
+    expect(classifyEasing("ease-out")).toBe("out");
+    expect(classifyEasing("ease-in")).toBe("in");
+    expect(classifyEasing("cubic-bezier(0.23, 1, 0.32, 1)")).toBe("out");
+    expect(classifyEasing("cubic-bezier(0.77, 0, 0.175, 1)")).toBe("in-out");
+    expect(classifyEasing("linear")).toBe("linear");
+    expect(classifyEasing("steps(4, end)")).toBe("steps");
+    expect(classifyEasing("cubic-bezier(0.34, 1.56, 0.64, 1)")).toBe("overshoot");
+  });
+
+  it("produit des jetons de durée et de courbe", () => {
+    expect(Object.values(t.motion!.durations)).toEqual(["150ms", "200ms", "300ms", "500ms"]);
+    expect(t.motion!.easings.default).toBe("ease");
+    expect(t.motion!.easings.out).toBe("cubic-bezier(0.23, 1, 0.32, 1)");
+  });
+
+  it("signale les écarts aux standards", () => {
+    const ids = (level: string) => t.motion!.review.filter((f) => f.level === level).map((f) => f.id);
+    expect(ids("warn")).toEqual(expect.arrayContaining(["ease-in", "ui-duration", "transition-all", "layout-properties", "scale-zero", "reduced-motion"]));
+    expect(ids("info")).toContain("press-feedback");
+  });
+
+  it("reconnaît une page propre", () => {
+    const clean = reviewMotion({ ...motion, transitions: motion.transitions.slice(0, 2), keyframes: [], animations: [], reducedMotion: true, stateRules: [{ state: "active", selector: ".btn:active", declarations: "transform: scale(0.97);" }] });
+    expect(clean.every((f) => f.level !== "warn")).toBe(true);
+    expect(clean.map((f) => f.id)).toEqual(expect.arrayContaining(["ease-in", "ui-duration", "reduced-motion", "press-feedback"]));
+  });
+
+  it("écrit le mouvement dans tous les fichiers", () => {
+    const files = renderAll(t);
+    expect(files["DESIGN.md"]).toContain("## Motion");
+    expect(files["DESIGN.md"]).toContain("### Motion review");
+    expect(files["DESIGN.md"]).toMatch(/\nmotion:\n {2}duration:\n {4}fast: "150ms"/);
+    expect(files["tokens.css"]).toContain("--duration-fast: 150ms;");
+    expect(files["tokens.css"]).toContain("--ease-out: cubic-bezier(0.23, 1, 0.32, 1);");
+    expect(files["tailwind.theme.js"]).toContain("transitionTimingFunction");
+    const dtcg = JSON.parse(files["tokens.json"]);
+    expect(dtcg.easing.out).toMatchObject({ $type: "cubicBezier", $value: [0.23, 1, 0.32, 1] });
+    expect(dtcg.duration.fast.$value).toEqual({ value: 150, unit: "ms" });
+  });
+
+  it("reste compatible avec une capture sans mouvement", () => {
+    expect(analyze(capture).motion).toBeUndefined();
+    expect(renderAll(analyze(capture))["DESIGN.md"]).toContain("Motion was not measured");
   });
 });

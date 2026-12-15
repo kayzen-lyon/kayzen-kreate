@@ -215,6 +215,7 @@ const fr = {
       copyFailed: "Copie refusée : utilisez Télécharger",
       dl: "Télécharger",
       gaps: "Limites de cette mesure",
+      motion: "Mouvement", motionTokens: "Durées et courbes mesurées", motionNone: "Aucune durée ni courbe mesurée.", motionReview: "Revue du mouvement", motionSource: "Contrôles automatiques d'après les standards d'animation d'Emil Kowalski (MIT).", level: { warn: "À corriger", info: "À savoir", pass: "Réussi" },
       labels: { "DESIGN.md": "DESIGN.md", "tokens.css": "Variables CSS", "tailwind.theme.js": "Thème Tailwind", "tokens.json": "Jetons DTCG", "DESIGN-SYSTEM.md": "Contexte Replica" },
     },
   },

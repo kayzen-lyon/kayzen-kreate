@@ -416,6 +416,55 @@ const Result = ({ result }: { result: ExtractResult }) => {
         </div>
       </div>
 
+      {tokens.motion && (
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div>
+            <h3 className="mb-3 font-kz-mono text-kz-label text-kz-muted">
+              {r.motion} · {r.motionTokens}
+            </h3>
+            {Object.keys(tokens.motion.durations).length + Object.keys(tokens.motion.easings).length === 0 ? (
+              <p className="text-sm text-kz-muted">{r.motionNone}</p>
+            ) : (
+              <ul className="grid gap-2 text-sm">
+                {Object.entries(tokens.motion.durations).map(([k, v]) => (
+                  <li key={`d-${k}`} className="flex justify-between gap-4 border-b border-border pb-2">
+                    <span className="font-kz-mono">duration.{k}</span>
+                    <span className="font-kz-mono text-kz-muted">{v}</span>
+                  </li>
+                ))}
+                {Object.entries(tokens.motion.easings).map(([k, v]) => (
+                  <li key={`e-${k}`} className="flex justify-between gap-4 border-b border-border pb-2">
+                    <span className="font-kz-mono">easing.{k}</span>
+                    <span className="min-w-0 truncate font-kz-mono text-kz-muted" title={v}>
+                      {v}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div>
+            <h3 className="mb-1 font-kz-mono text-kz-label text-kz-muted">{r.motionReview}</h3>
+            <p className="mb-3 text-xs text-kz-muted">{r.motionSource}</p>
+            <ul className="grid gap-2 text-sm">
+              {tokens.motion.review.map((f) => (
+                <li key={f.id} className="border-b border-border pb-2">
+                  <span className="contrast-badge mr-2" data-level={f.level === "pass" ? "pass" : f.level === "info" ? "large" : "fail"}>
+                    {r.level[f.level]}
+                  </span>
+                  <span lang="en">{f.message.replace(/`/g, "")}</span>
+                  {f.evidence && (
+                    <span className="mt-1 block font-kz-mono text-xs text-kz-muted" lang="en">
+                      {f.evidence}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
       <div>
         <div role="tablist" aria-label={r.files} className="flex flex-wrap gap-2" onKeyDown={onTabKey}>
           {keys.map((f) => (

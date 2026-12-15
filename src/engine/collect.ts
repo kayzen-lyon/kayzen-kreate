@@ -7,7 +7,7 @@
  * `keep_names: false`, sinon esbuild y glisse des appels `__name` introuvables
  * côté page.
  */
-import type { ColorUse, NodeKind, RawCapture, RawNode, ResponsiveSample } from "./types";
+import type { ColorUse, MotionTarget, NodeKind, RawCapture, RawMotion, RawNode, ResponsiveSample } from "./types";
 
 /** Fait défiler la page jusqu'en bas puis remonte, pour réveiller le contenu paresseux. */
 export async function prepareInPage(): Promise<void> {
@@ -75,6 +75,18 @@ export function collectInPage(doc: Document = document): Omit<RawCapture, "respo
   };
 
   const px = (v: string) => parseFloat(v) || 0;
+
+  /* Mouvement : listes CSS séparées par des virgules hors parenthèses (cubic-bezier(a, b, c, d)). */
+  const splitList = (v: string) => (v || "").split(/,(?![^(]*\))/).map((x) => x.trim()).filter(Boolean);
+  const ms = (v: string | undefined) => {
+    if (!v) return 0;
+    const n = parseFloat(v) || 0;
+    return /ms$/.test(v.trim()) ? n : n * 1000;
+  };
+  const transMap = new Map<string, RawMotion["transitions"][number]>();
+  const animMap = new Map<string, RawMotion["animations"][number]>();
+  const gradMap = new Map<string, number>();
+  const usedAnims = new Set<string>();
 
   const nodes: RawNode[] = [];
   const perKind: Record<string, number> = {};
@@ -153,6 +165,45 @@ export function collectInPage(doc: Document = document): Omit<RawCapture, "respo
         rect.height <= 80 &&
         /flex|block|grid/.test(cs.display));
 
+    const target: MotionTarget = looksLikeButton ? "button" : isFormField ? "input" : tag === "a" ? "link" : "other";
+    const tDurs = splitList(cs.transitionDuration);
+    if (tDurs.some((d) => ms(d) > 0) && transMap.size < 200) {
+      const props = splitList(cs.transitionProperty);
+      const eases = splitList(cs.transitionTimingFunction);
+      const delays = splitList(cs.transitionDelay);
+      props.forEach((prop, i) => {
+        const durationMs = Math.round(ms(tDurs[i % tDurs.length]));
+        if (durationMs <= 0) return;
+        const easing = eases[i % Math.max(1, eases.length)] ?? "ease";
+        const delayMs = Math.round(ms(delays[i % Math.max(1, delays.length)]));
+        const k = `${prop}|${durationMs}|${easing}|${delayMs}|${target}`;
+        const hit = transMap.get(k);
+        if (hit) hit.count += 1;
+        else transMap.set(k, { property: prop, durationMs, delayMs, easing, target, count: 1 });
+      });
+    }
+    if (cs.animationName && cs.animationName !== "none" && animMap.size < 100) {
+      const names = splitList(cs.animationName);
+      const aDurs = splitList(cs.animationDuration);
+      const aEases = splitList(cs.animationTimingFunction);
+      const iters = splitList(cs.animationIterationCount);
+      names.forEach((name, i) => {
+        if (name === "none") return;
+        usedAnims.add(name);
+        const durationMs = Math.round(ms(aDurs[i % Math.max(1, aDurs.length)]));
+        const easing = aEases[i % Math.max(1, aEases.length)] ?? "ease";
+        const iterations = iters[i % Math.max(1, iters.length)] ?? "1";
+        const k = `${name}|${durationMs}|${easing}|${iterations}|${target}`;
+        const hit = animMap.get(k);
+        if (hit) hit.count += 1;
+        else animMap.set(k, { name, durationMs, easing, iterations, target, count: 1 });
+      });
+    }
+    if (cs.backgroundImage.includes("gradient(") && gradMap.size < 60) {
+      const g = cs.backgroundImage.slice(0, 200);
+      gradMap.set(g, (gradMap.get(g) ?? 0) + 1);
+    }
+
     if (/^h[1-6]$/.test(tag)) {
       const t = (el.textContent ?? "").replace(/\s+/g, " ").trim();
       if (t) push(tag as NodeKind, el, cs, rect, t);
@@ -190,8 +241,24 @@ export function collectInPage(doc: Document = document): Omit<RawCapture, "respo
   const mediaWidths = new Set<number>();
   const rootStyle = getComputedStyle(doc.documentElement);
   const toPx = (v: number, unit: string) => (unit === "px" ? v : v * 16);
+  const stateRules: RawMotion["stateRules"] = [];
+  const keyframeText = new Map<string, string>();
+  let reducedMotion = false;
   const walk = (rules: CSSRuleList) => {
     for (const rule of Array.from(rules)) {
+      if (rule.type === 1 && stateRules.length < 80) {
+        const sel = (rule as CSSStyleRule).selectorText;
+        const bare = sel.replace(/:not\([^)]*\)/g, "");
+        const state = /:focus-visible/.test(bare) ? "focus-visible" : /:active/.test(bare) ? "active" : /:hover/.test(bare) ? "hover" : null;
+        const decl = (rule as CSSStyleRule).style.cssText;
+        if (state && decl) stateRules.push({ state, selector: sel.slice(0, 100), declarations: decl.slice(0, 200) });
+      }
+      if (rule.type === 7) {
+        const name = (rule as CSSKeyframesRule).name;
+        if (!keyframeText.has(name) && keyframeText.size < 200) keyframeText.set(name, rule.cssText.replace(/\s+/g, " ").slice(0, 300));
+        continue;
+      }
+      if (rule.type === 4 && /prefers-reduced-motion/.test((rule as CSSMediaRule).conditionText)) reducedMotion = true;
       if (rule.type === 1 && /^(:root|html)$/.test((rule as CSSStyleRule).selectorText.trim())) {
         for (const prop of Array.from((rule as CSSStyleRule).style)) {
           if (prop.startsWith("--") && Object.keys(rootVars).length < 300) {
@@ -217,6 +284,40 @@ export function collectInPage(doc: Document = document): Omit<RawCapture, "respo
     }
   }
 
+  const scripted: RawMotion["scripted"] = [];
+  try {
+    for (const a of (doc.getAnimations?.() ?? []).slice(0, 200)) {
+      const kind = a.constructor?.name ?? "";
+      if (kind === "CSSAnimation" || kind === "CSSTransition") continue;
+      const timing = a.effect?.getTiming?.();
+      if (!timing || scripted.length >= 30) continue;
+      scripted.push({
+        durationMs: typeof timing.duration === "number" ? Math.round(timing.duration) : 0,
+        easing: timing.easing ?? "linear",
+        iterations: timing.iterations === Infinity ? "infinite" : String(timing.iterations ?? 1),
+      });
+    }
+  } catch {
+    /* getAnimations absent ou refusé : rien à relever */
+  }
+
+  const motion: RawMotion = {
+    transitions: Array.from(transMap.values()).sort((a, b) => b.count - a.count),
+    animations: Array.from(animMap.values()).sort((a, b) => b.count - a.count),
+    keyframes: Array.from(usedAnims)
+      .filter((n) => keyframeText.has(n))
+      .slice(0, 12)
+      .map((name) => ({ name, css: keyframeText.get(name)! })),
+    gradients: Array.from(gradMap.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([value, count]) => ({ value, count })),
+    stateRules,
+    reducedMotion,
+    scripted,
+    scrollBehavior: getComputedStyle(doc.documentElement).scrollBehavior || "auto",
+  };
+
   const fonts = Array.from(new Set(Array.from(doc.fonts).filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, ""))));
 
   return {
@@ -231,6 +332,7 @@ export function collectInPage(doc: Document = document): Omit<RawCapture, "respo
     nodes,
     colors,
     spacing,
+    motion,
   };
 }
 
