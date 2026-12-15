@@ -55,10 +55,11 @@ export const dictEn: Dict = {
   },
 
   banner: {
-    label: "Announcement",
-    long: "Free and open source tool (MIT), no account or credits",
-    short: "Free, open source, no account",
-    cta: "View the code",
+    label: "Current offer",
+    long: "Free quote, reply within 24h — payment in three stages",
+    short: "Free quote within 24h",
+    pricing: "Pricing",
+    quote: "Get my quote",
   },
 
   nav: {
@@ -120,6 +121,32 @@ export const dictEn: Dict = {
     footerCta: "Run an analysis",
   },
 
+  group: {
+    title: "KAYZEN",
+    lede: "The agency and its applications.",
+    site: "The KAYZEN website",
+    apps: "KAYZEN applications",
+    all: "All applications",
+    appointment: "Book a 30-minute call",
+    quote: "Get my quote",
+    agency: {
+      services: { label: "Services", desc: "Websites, business applications, SEO, compliance" },
+      products: { label: "Products", desc: "All KAYZEN applications" },
+      pricing: { label: "Pricing", desc: "Published prices, payment in three stages" },
+      portfolio: { label: "Portfolio", desc: "Documented projects" },
+      method: { label: "Method", desc: "How we work" },
+      contact: { label: "Contact", desc: "Write to the team" },
+    },
+    app: {
+      juris: "Legal assistant",
+      crm: "Customer relationship tool installed by KAYZEN",
+      inbox: "Mailbox sorting, in development",
+      kleaner: "PC cleaning",
+      kayz: "AI assistant, chat and voice",
+      kloud: "Your Telegram account as a Windows player",
+    },
+  },
+
   language: {
     trigger: (name: string) => `Language: ${name}. Change language`,
     menu: "Choose a language",
@@ -147,6 +174,7 @@ export const dictEn: Dict = {
     titleA: "A website's design system,",
     titleB: "measured into a DESIGN.md.",
     lede: "Paste a URL: the page opens in a real browser, its computed styles are read at four screen widths, and you leave with a DESIGN.md in Google's format, ready for Claude, Cursor or Copilot.",
+    appointment: "Book a 30-minute call",
     proof: ["MIT license", "No account or credits", "5 formats", "WCAG contrast"],
     replay: "Replay the animation",
     demo: {
@@ -456,17 +484,12 @@ export const dictEn: Dict = {
       changelog: "Changelog",
       legal: "Legal notice",
       privacy: "Privacy",
-      agency: "KAYZEN, agency in Lyon",
+      agency: "KAYZEN, the agency",
     },
     rights: (y: number) => `© ${y} KAYZEN. Code under the MIT license. The DESIGN.md format is published by Google under the Apache-2.0 license.`,
     independent: "Independent project, not affiliated with commercial generators.",
-    projectsTitle: "Other open projects by Kayzen",
-    projectsLead: "Kreate is published by KAYZEN, a web agency in Lyon, alongside other open tools.",
-    projects: {
-      agency: "KAYZEN, the agency",
-      compliance: "EU Web Compliance",
-      code: "Kreate source code",
-    },
+    projectsTitle: "Our applications",
+    projectsLead: "Applications built by the KAYZEN team, with direct access to the available versions.",
     mit: "MIT licence",
   },
 

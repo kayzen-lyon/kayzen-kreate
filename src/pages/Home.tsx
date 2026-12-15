@@ -7,6 +7,7 @@ import { Swatch } from "@/components/Snapshot";
 import { KzButton, KzEyebrow, KzFaq, KzSectionHead } from "@/components/kz";
 import { clearHistory, readHistory, removeFromHistory, type Snapshot } from "@/lib/snapshot";
 import { useI18n, useHref } from "@/i18n";
+import { GROUP_LINKS } from "@/lib/group";
 
 const Hero = ({ gen }: { gen: Gen }) => {
   const h = useI18n().t.hero;
@@ -23,6 +24,11 @@ const Hero = ({ gen }: { gen: Gen }) => {
           </p>
           <div id="generer" className="mt-8 scroll-mt-[calc(var(--topbanner-h)+var(--header-h)+24px)] reveal" data-d="3">
             <GeneratorForm gen={gen} />
+          </div>
+          <div className="mt-5 reveal" data-d="4">
+            <KzButton href={GROUP_LINKS.appointment} variant="ghost">
+              {h.appointment}
+            </KzButton>
           </div>
           <ul className="kz-hero-proof reveal" data-d="4">
             {h.proof.map((p) => (

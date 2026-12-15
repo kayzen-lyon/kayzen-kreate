@@ -5,15 +5,14 @@
  * signature en filigrane. Adapté à Kreate : pas de carte, d'adresse de
  * locaux ni de réglage des cookies (le site n'en dépose aucun).
  */
-import type { ComponentType, SVGProps } from "react";
-import { ArrowRight, ArrowUpRight, Building2, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useI18n, useHref } from "@/i18n";
 import { EDITOR, REPO_URL } from "@/lib/site";
+import { FEATURED_APPS, GROUP_LINKS } from "@/lib/group";
 import { GithubIcon } from "../GithubIcon";
 import { Brand } from "./Header";
 
 type L = { label: string; href: string; external?: boolean; fr?: boolean };
-type Project = { name: string; href: string; Icon: ComponentType<SVGProps<SVGSVGElement>> };
 
 /* Titres de groupe en casse normale, comme sur kayzen-lyon.com. */
 const GROUP_TITLE = "font-display text-sm font-semibold text-white";
@@ -54,11 +53,6 @@ export const Footer = () => {
     { label: f.links.legal, href: "/mentions-legales", fr: true },
     { label: f.links.privacy, href: "/confidentialite", fr: true },
   ];
-  const projects: Project[] = [
-    { name: f.projects.agency, href: `${EDITOR.website}/`, Icon: Building2 },
-    { name: f.projects.compliance, href: "https://eu-web-compliance.kayzen-lyon.com/", Icon: ShieldCheck },
-    { name: f.projects.code, href: REPO_URL, Icon: GithubIcon },
-  ];
   const linkAttrs = (l: L) => ({
     ...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {}),
     ...(l.fr ? { hrefLang: "fr" } : {}),
@@ -88,23 +82,43 @@ export const Footer = () => {
       </div>
 
       <div className="mx-auto max-w-7xl px-6 pb-8 pt-12">
-        {/* 1. Vitrine des projets */}
+        {/* 1. Vitrine des six applications phares, comme sur kayzen-lyon.com */}
         <nav aria-label={f.projectsTitle}>
-          <p className="font-display text-xl font-bold tracking-tight text-white">{f.projectsTitle}</p>
-          <p className="mt-1 max-w-xl text-sm text-white/65">{f.projectsLead}</p>
-          <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {projects.map(({ name, href: url, Icon }) => (
-              <li key={url}>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-display text-xl font-bold tracking-tight text-white">{f.projectsTitle}</p>
+              <p className="mt-1 max-w-xl text-sm text-white/65">{f.projectsLead}</p>
+            </div>
+            <a href={GROUP_LINKS.products} className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-gold-bright transition-colors hover:text-white">
+              <span className="link-grow">{t.group.agency.products.label}</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+            </a>
+          </div>
+          <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+            {FEATURED_APPS.map((app) => (
+              <li key={app.id}>
                 <a
-                  href={url}
+                  href={app.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex min-h-11 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 transition-colors duration-200 hover:border-gold-bright/50 focus-visible:border-gold-bright"
+                  className="group block overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-colors duration-200 hover:border-gold-bright/50 focus-visible:border-gold-bright"
                 >
-                  <Icon className="h-4 w-4 shrink-0 text-gold-bright" aria-hidden="true" />
-                  <span className="min-w-0 text-sm font-medium leading-tight text-white/90 group-hover:text-white">{name}</span>
-                  <ArrowUpRight className="ml-auto h-3.5 w-3.5 shrink-0 text-white/40 transition-colors group-hover:text-white" aria-hidden="true" />
-                  <span className="sr-only">{t.common.newTab}</span>
+                  <div className="aspect-[16/10] overflow-hidden bg-white/5">
+                    <img
+                      src={app.thumb}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={400}
+                      height={225}
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2 px-3 py-2.5">
+                    <span className="min-w-0 text-sm font-medium leading-tight text-white/90 group-hover:text-white">{app.name}</span>
+                    <ArrowUpRight className="ml-auto hidden h-3.5 w-3.5 shrink-0 text-white/40 transition-colors group-hover:text-white sm:block" aria-hidden="true" />
+                    <span className="sr-only">{t.common.newTab}</span>
+                  </div>
                 </a>
               </li>
             ))}

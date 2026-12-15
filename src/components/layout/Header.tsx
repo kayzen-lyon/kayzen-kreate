@@ -7,16 +7,18 @@
  * - sur mobile, les mêmes rubriques s'empilent dans un panneau plein écran.
  */
 import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
-import { ArrowRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { useI18n, useHref } from "@/i18n";
 import { useTheme } from "@/lib/theme";
 import { REPO_URL } from "@/lib/site";
+import { FEATURED_APPS, GROUP_LINKS, PROMO, isPromoActive } from "@/lib/group";
 import { GithubIcon } from "../GithubIcon";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MegaArt } from "./MegaArt";
 
-const TABS = ["tool", "formats", "resources", "community"] as const;
+const TABS = ["tool", "formats", "resources", "community", "kayzen"] as const;
 type Tab = (typeof TABS)[number];
+const AGENCY = ["services", "products", "pricing", "portfolio", "method", "contact"] as const;
 const DIRECT = ["formats", "method", "api", "faq"] as const;
 const DIRECT_HREF = { formats: "/formats", method: "/methode", api: "/api", faq: "/faq" } as const;
 
@@ -32,19 +34,36 @@ export const Brand = ({ inverse = false }: { inverse?: boolean }) => (
   </>
 );
 
+/** Bandeau haut identique à celui de www.kayzen-lyon.com : remise en cours, devis, lien « Obtenir mon devis ».
+ *  Hauteur verrouillée sur --topbanner-h (36 px) pour ne pas décaler la page. */
 export const TopBanner = () => {
-  const t = useI18n().t;
+  const { t, locale } = useI18n();
+  const b = t.banner;
+  const promoActive = isPromoActive();
+  const end = new Intl.DateTimeFormat(locale.hreflang, { day: "numeric", month: "numeric", year: "numeric", timeZone: "Europe/Paris" }).format(new Date(`${PROMO.endsOn}T12:00:00Z`));
   return (
-    <aside className="kz-surface-ink fixed inset-x-0 top-0 z-[60] flex h-[var(--topbanner-h)] items-center overflow-hidden max-[359.98px]:hidden" aria-label={t.banner.label}>
+    <aside className="kz-surface-ink fixed inset-x-0 top-0 z-[60] flex h-[var(--topbanner-h)] items-center overflow-hidden max-[359.98px]:hidden" aria-label={b.label}>
       <div className="mx-auto flex w-full max-w-7xl items-center justify-center gap-3 px-4 text-xs sm:px-6 md:text-sm">
+        {promoActive && (
+          <a
+            href={GROUP_LINKS.pricing}
+            className="relative inline-flex !min-h-6 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold-bright px-2.5 py-0.5 font-display font-bold text-navy-deep transition-colors after:absolute after:-inset-y-1.5 after:inset-x-0 hover:bg-white"
+          >
+            <span dir="ltr">−{PROMO.percent} %</span>
+            <span className="hidden md:inline">{b.pricing} · {end}</span>
+            <span className="sr-only md:hidden">{b.pricing} · {end}</span>
+          </a>
+        )}
         <span className="truncate text-white/85">
-          <span className="hidden sm:inline">{t.banner.long}</span>
-          <span className="sm:hidden">{t.banner.short}</span>
+          <span className="hidden sm:inline">{b.long}</span>
+          <span className="sm:hidden">{b.short}</span>
         </span>
-        <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 whitespace-nowrap font-display font-bold text-kz-accent underline decoration-kz-line-strong underline-offset-4 transition-colors hover:text-white hover:decoration-white">
-          {t.banner.cta}
+        <a
+          href={GROUP_LINKS.quote}
+          className="relative inline-flex items-center gap-1 whitespace-nowrap font-display font-bold text-kz-accent underline decoration-kz-line-strong underline-offset-4 transition-colors after:absolute after:-inset-x-1.5 after:-inset-y-2.5 hover:text-white hover:decoration-white"
+        >
+          {b.quote}
           <ArrowRight className="h-3 w-3" aria-hidden="true" />
-          <span className="sr-only">{t.common.newTab}</span>
         </a>
       </div>
     </aside>
@@ -87,10 +106,43 @@ const useHideOnScroll = (locked: boolean) => {
   return { hidden: hidden && !locked, scrolled };
 };
 
+/** Entrées de l'onglet « KAYZEN » : le site de l'agence (adresses absolues, hors de ce site). */
+const useAgencyItems = () => {
+  const { t } = useI18n();
+  return AGENCY.map((k) => ({ href: GROUP_LINKS[k], label: t.group.agency[k].label, desc: t.group.agency[k].desc }));
+};
+
+const tabTitle = (t: ReturnType<typeof useI18n>["t"], k: Tab) => (k === "kayzen" ? t.group.title : t.mega.tabs[k].title);
+
+/** Rangée des six applications phares (onglet « KAYZEN » du méga-menu). */
+const AppsGrid = ({ className = "" }: { className?: string }) => {
+  const { t } = useI18n();
+  return (
+    <ul className={`grid grid-cols-3 gap-x-4 gap-y-3 ${className}`}>
+      {FEATURED_APPS.map((app) => (
+        <li key={app.id}>
+          <a href={app.href} target="_blank" rel="noopener noreferrer" className="group block">
+            <span className="block aspect-[16/10] overflow-hidden rounded-lg border border-border bg-muted">
+              <img src={app.thumb} alt="" width={400} height={225} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+            </span>
+            <span className="mt-1.5 flex items-center gap-1 text-sm font-semibold text-foreground">
+              {app.name}
+              <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+              <span className="sr-only">{t.common.newTab}</span>
+            </span>
+            <span className="block text-xs text-muted-foreground">{t.group.app[app.id]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
 const MegaPanel = ({ tab, setTab, onNavigate }: { tab: Tab; setTab: (t: Tab) => void; onNavigate: () => void }) => {
   const { t } = useI18n();
   const href = useHref();
-  const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ tool: null, formats: null, resources: null, community: null });
+  const agency = useAgencyItems();
+  const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ tool: null, formats: null, resources: null, community: null, kayzen: null });
 
   const onKey = (e: React.KeyboardEvent) => {
     const i = TABS.indexOf(tab);
@@ -101,7 +153,9 @@ const MegaPanel = ({ tab, setTab, onNavigate }: { tab: Tab; setTab: (t: Tab) => 
     tabRefs.current[next]?.focus();
   };
 
-  const data = t.mega.tabs[tab];
+  const group = tab === "kayzen";
+  const lede = group ? t.group.lede : t.mega.tabs[tab].lede;
+  const items = group ? agency : t.mega.tabs[tab].items.map((item) => ({ ...item, href: href(item.href) }));
   return (
     <div id="mega-panel" className="mega-menu-active absolute inset-x-0 top-full hidden border-b border-border bg-background shadow-e4 lg:block">
       <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-6 py-8">
@@ -123,7 +177,7 @@ const MegaPanel = ({ tab, setTab, onNavigate }: { tab: Tab; setTab: (t: Tab) => 
               onPointerEnter={(e) => e.pointerType === "mouse" && setTab(k)}
               className={`group flex min-h-12 items-center justify-between rounded-xl px-4 text-left font-display font-semibold transition-colors duration-150 ${tab === k ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}
             >
-              {t.mega.tabs[k].title}
+              {tabTitle(t, k)}
               <ArrowRight className={`h-4 w-4 transition-[opacity,transform] duration-200 ${tab === k ? "translate-x-0 text-primary opacity-100" : "-translate-x-1 opacity-0"}`} aria-hidden="true" />
             </button>
           ))}
@@ -132,11 +186,11 @@ const MegaPanel = ({ tab, setTab, onNavigate }: { tab: Tab; setTab: (t: Tab) => 
         </div>
 
         <div id="mega-tabpanel" role="tabpanel" aria-labelledby={`mega-tab-${tab}`} className="col-span-5 grid content-start gap-4" key={tab}>
-          <p className="font-kz-mono text-kz-label text-kz-muted">{data.lede}</p>
+          <p className="font-kz-mono text-kz-label text-kz-muted">{lede}</p>
           <ul className="mm-list grid gap-1">
-            {data.items.map((item) => (
+            {items.map((item) => (
               <li key={item.href}>
-                <a href={href(item.href)} onClick={onNavigate} className="group grid gap-0.5 rounded-xl px-4 py-3 transition-colors duration-150 hover:bg-muted">
+                <a href={item.href} onClick={onNavigate} className="group grid gap-0.5 rounded-xl px-4 py-3 transition-colors duration-150 hover:bg-muted">
                   <span className="flex items-center gap-2 font-display font-semibold text-foreground">
                     {item.label}
                     <ArrowRight className="h-3.5 w-3.5 -translate-x-1 text-primary opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100" aria-hidden="true" />
@@ -149,12 +203,27 @@ const MegaPanel = ({ tab, setTab, onNavigate }: { tab: Tab; setTab: (t: Tab) => 
         </div>
 
         <div className="col-span-4 grid content-start gap-4">
-          <div className="mm-stage" aria-hidden="true">
-            <MegaArt kind={tab} />
-          </div>
-          <a href={href("/#generer")} onClick={onNavigate} className="kz-btn justify-self-start" data-variant="signal" data-size="sm">
-            {t.mega.footerCta}
-          </a>
+          {group ? (
+            <AppsGrid />
+          ) : (
+            <div className="mm-stage" aria-hidden="true">
+              <MegaArt kind={tab} />
+            </div>
+          )}
+          {group ? (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href={GROUP_LINKS.quote} onClick={onNavigate} className="kz-btn justify-self-start" data-variant="signal" data-size="sm">
+                {t.group.quote}
+              </a>
+              <a href={GROUP_LINKS.products} onClick={onNavigate} className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-primary hover:underline">
+                {t.group.all} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          ) : (
+            <a href={href("/#generer")} onClick={onNavigate} className="kz-btn justify-self-start" data-variant="signal" data-size="sm">
+              {t.mega.footerCta}
+            </a>
+          )}
         </div>
       </div>
     </div>
@@ -164,27 +233,36 @@ const MegaPanel = ({ tab, setTab, onNavigate }: { tab: Tab; setTab: (t: Tab) => 
 const MobileMenu = ({ onClose }: { onClose: () => void }) => {
   const { t } = useI18n();
   const href = useHref();
+  const agency = useAgencyItems();
   const [openGroup, setOpenGroup] = useState<Tab | null>("tool");
   return (
     <div id="mobile-menu-panel" className="kz-surface-base menu-panel-enter h-[calc(100dvh-var(--topbanner-h)-var(--header-h))] overflow-y-auto overscroll-contain border-t border-border px-4 pb-10 pt-4 lg:hidden">
       <ul className="grid gap-1">
         {TABS.map((k) => {
           const expanded = openGroup === k;
+          const items = k === "kayzen" ? agency : t.mega.tabs[k].items.map((item) => ({ ...item, href: href(item.href) }));
           return (
             <li key={k} className="border-b border-border">
               <button type="button" aria-expanded={expanded} aria-controls={`m-group-${k}`} onClick={() => setOpenGroup(expanded ? null : k)} className="flex min-h-14 w-full items-center justify-between text-left text-lg font-display font-semibold">
-                {t.mega.tabs[k].title}
+                {tabTitle(t, k)}
                 <ChevronDown className={`h-5 w-5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
               <ul id={`m-group-${k}`} className={expanded ? "grid gap-1 pb-4" : "hidden"}>
-                {t.mega.tabs[k].items.map((item) => (
+                {items.map((item) => (
                   <li key={item.href}>
-                    <a href={href(item.href)} onClick={onClose} className="grid min-h-12 content-center rounded-xl px-3 py-2 hover:bg-muted">
+                    <a href={item.href} onClick={onClose} className="grid min-h-12 content-center rounded-xl px-3 py-2 hover:bg-muted">
                       <span className="font-display font-semibold">{item.label}</span>
                       <span className="text-sm text-muted-foreground">{item.desc}</span>
                     </a>
                   </li>
                 ))}
+                {k === "kayzen" && (
+                  <li>
+                    <a href={GROUP_LINKS.appointment} onClick={onClose} className="grid min-h-12 content-center rounded-xl px-3 py-2 hover:bg-muted">
+                      <span className="font-display font-semibold">{t.group.appointment}</span>
+                    </a>
+                  </li>
+                )}
               </ul>
             </li>
           );
@@ -314,9 +392,7 @@ export const Header = () => {
         </div>
 
         <div className="relative z-50 flex items-center gap-1">
-          <div className="hidden sm:block">
-            <LanguageSwitcher />
-          </div>
+          <LanguageSwitcher compact />
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="hidden h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground md:flex" aria-label={`${t.nav.github}${t.common.newTab}`}>
             <GithubIcon className="h-5 w-5" />
           </a>

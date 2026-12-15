@@ -58,10 +58,11 @@ const fr = {
   },
 
   banner: {
-    label: "Annonce",
-    long: "Outil gratuit et open source (MIT), sans compte ni crédits",
-    short: "Gratuit, open source, sans compte",
-    cta: "Voir le code",
+    label: "Offre en cours",
+    long: "Devis gratuit, réponse sous 24 h — paiement en trois étapes",
+    short: "Devis gratuit sous 24 h",
+    pricing: "Tarifs",
+    quote: "Obtenir mon devis",
   },
 
   nav: {
@@ -123,6 +124,32 @@ const fr = {
     footerCta: "Lancer une analyse",
   },
 
+  group: {
+    title: "KAYZEN",
+    lede: "L'agence et ses applications.",
+    site: "Le site KAYZEN",
+    apps: "Applications KAYZEN",
+    all: "Toutes les applications",
+    appointment: "Réserver un échange de 30 min",
+    quote: "Obtenir mon devis",
+    agency: {
+      services: { label: "Services", desc: "Sites, applications métier, référencement, conformité" },
+      products: { label: "Produits", desc: "Toutes les applications KAYZEN" },
+      pricing: { label: "Tarifs", desc: "Prix publiés, paiement en trois étapes" },
+      portfolio: { label: "Portfolio", desc: "Réalisations documentées" },
+      method: { label: "Méthode", desc: "Comment nous travaillons" },
+      contact: { label: "Contact", desc: "Écrire à l'équipe" },
+    },
+    app: {
+      juris: "Assistant juridique",
+      crm: "Relation client installée par KAYZEN",
+      inbox: "Tri de boîte mail, en développement",
+      kleaner: "Nettoyage de l'ordinateur",
+      kayz: "Assistant IA, chat et voix",
+      kloud: "Votre compte Telegram en lecteur Windows",
+    },
+  },
+
   language: {
     trigger: (name: string) => `Langue : ${name}. Changer de langue`,
     menu: "Choisir la langue",
@@ -150,6 +177,7 @@ const fr = {
     titleA: "Le design system d'un site,",
     titleB: "mesuré en DESIGN.md.",
     lede: "Collez une adresse : la page s'ouvre dans un vrai navigateur, ses styles calculés sont lus à quatre largeurs d'écran, et vous repartez avec un DESIGN.md au format Google, prêt pour Claude, Cursor ou Copilot.",
+    appointment: "Réserver un échange de 30 min",
     proof: ["Licence MIT", "Sans compte ni crédits", "5 formats", "Contrastes WCAG"],
     replay: "Rejouer l'animation",
     demo: {
@@ -459,17 +487,12 @@ const fr = {
       changelog: "Journal des versions",
       legal: "Mentions légales",
       privacy: "Confidentialité",
-      agency: "KAYZEN, agence à Lyon",
+      agency: "KAYZEN, l'agence",
     },
     rights: (y: number) => `© ${y} KAYZEN. Code sous licence MIT. Le format DESIGN.md est publié par Google sous licence Apache-2.0.`,
     independent: "Projet indépendant, sans lien avec les générateurs commerciaux.",
-    projectsTitle: "Les autres projets libres de Kayzen",
-    projectsLead: "Kreate est publié par KAYZEN, agence web à Lyon, avec d'autres outils ouverts.",
-    projects: {
-      agency: "KAYZEN, l'agence",
-      compliance: "EU Web Compliance",
-      code: "Code de Kreate",
-    },
+    projectsTitle: "Nos applications",
+    projectsLead: "Des applications conçues par l'équipe KAYZEN, avec un accès direct aux versions disponibles.",
     mit: "Licence MIT",
   },
 

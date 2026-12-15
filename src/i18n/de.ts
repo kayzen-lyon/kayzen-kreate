@@ -55,10 +55,11 @@ export const dictDe: Dict = {
   },
 
   banner: {
-    label: "Hinweis",
-    long: "Kostenloses Open-Source-Tool (MIT), ohne Konto und ohne Credits",
-    short: "Kostenlos, Open Source, ohne Konto",
-    cta: "Code ansehen",
+    label: "Aktuelles Angebot",
+    long: "Kostenloses Angebot, Antwort innerhalb von 24 h — Zahlung in drei Schritten",
+    short: "Kostenloses Angebot innerhalb von 24 h",
+    pricing: "Preise",
+    quote: "Mein Angebot erhalten",
   },
 
   nav: {
@@ -120,6 +121,32 @@ export const dictDe: Dict = {
     footerCta: "Analyse starten",
   },
 
+  group: {
+    title: "KAYZEN",
+    lede: "Die Agentur und ihre Anwendungen.",
+    site: "Die KAYZEN-Website",
+    apps: "KAYZEN-Anwendungen",
+    all: "Alle Anwendungen",
+    appointment: "30-Minuten-Gespräch buchen",
+    quote: "Mein Angebot erhalten",
+    agency: {
+      services: { label: "Leistungen", desc: "Websites, Fachanwendungen, SEO, Compliance" },
+      products: { label: "Produkte", desc: "Alle KAYZEN-Anwendungen" },
+      pricing: { label: "Preise", desc: "Veröffentlichte Preise, Zahlung in drei Schritten" },
+      portfolio: { label: "Portfolio", desc: "Dokumentierte Projekte" },
+      method: { label: "Methode", desc: "So arbeiten wir" },
+      contact: { label: "Kontakt", desc: "Schreiben Sie dem Team" },
+    },
+    app: {
+      juris: "Rechtsassistent",
+      crm: "Kundenverwaltung, von KAYZEN installiert",
+      inbox: "Postfach-Sortierung, in Entwicklung",
+      kleaner: "PC-Bereinigung",
+      kayz: "KI-Assistent, Chat und Sprache",
+      kloud: "Ihr Telegram-Konto als Windows-Player",
+    },
+  },
+
   language: {
     trigger: (name: string) => `Sprache: ${name}. Sprache wechseln`,
     menu: "Sprache wählen",
@@ -147,6 +174,7 @@ export const dictDe: Dict = {
     titleA: "Das Design-System einer Website,",
     titleB: "gemessen als DESIGN.md.",
     lede: "Fügen Sie eine URL ein: Die Seite öffnet sich in einem echten Browser, ihre berechneten Styles werden bei vier Bildschirmbreiten gelesen, und Sie erhalten eine DESIGN.md im Google-Format, bereit für Claude, Cursor oder Copilot.",
+    appointment: "30-Minuten-Gespräch buchen",
     proof: ["MIT-Lizenz", "Ohne Konto und Credits", "5 Formate", "WCAG-Kontraste"],
     replay: "Animation erneut abspielen",
     demo: {
@@ -456,17 +484,12 @@ export const dictDe: Dict = {
       changelog: "Versionshinweise",
       legal: "Impressum",
       privacy: "Datenschutz",
-      agency: "KAYZEN, Agentur in Lyon",
+      agency: "KAYZEN, die Agentur",
     },
     rights: (y: number) => `© ${y} KAYZEN. Code unter MIT-Lizenz. Das DESIGN.md-Format wird von Google unter der Apache-2.0-Lizenz veröffentlicht.`,
     independent: "Unabhängiges Projekt, ohne Verbindung zu kommerziellen Generatoren.",
-    projectsTitle: "Weitere offene Projekte von Kayzen",
-    projectsLead: "Kreate wird von KAYZEN, einer Webagentur in Lyon, neben weiteren offenen Werkzeugen veröffentlicht.",
-    projects: {
-      agency: "KAYZEN, die Agentur",
-      compliance: "EU Web Compliance",
-      code: "Quellcode von Kreate",
-    },
+    projectsTitle: "Unsere Anwendungen",
+    projectsLead: "Anwendungen des KAYZEN-Teams, mit direktem Zugang zu den verfügbaren Versionen.",
     mit: "MIT-Lizenz",
   },
 
