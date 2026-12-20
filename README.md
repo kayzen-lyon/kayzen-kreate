@@ -1,4 +1,16 @@
-# Kreate
+<h1 align="center">Kreate</h1>
+
+<p align="center"><b>Générateur gratuit de fichiers DESIGN.md : collez l'adresse d'un site, Kreate mesure ses styles réels et écrit son design system pour Claude, Cursor ou Copilot.</b></p>
+
+<p align="center">
+  <a href="https://kreate.kayzen-lyon.com"><img src="https://img.shields.io/badge/Site-kreate.kayzen--lyon.com-B7481F" alt="Site : kreate.kayzen-lyon.com"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-1F3B61" alt="Licence : MIT"></a>
+  <a href="https://kreate.kayzen-lyon.com"><img src="https://img.shields.io/badge/Plateformes-Web%20%C2%B7%20API-0BBE6D" alt="Plateformes : Web · API"></a>
+</p>
+
+<p align="center">
+  <a href="https://kreate.kayzen-lyon.com"><img src="docs/captures/apercu-site.png" alt="Capture d'écran du site Kreate" width="860"></a>
+</p>
 
 Générateur gratuit et open source (MIT) de fichiers **DESIGN.md** : donnez l'adresse d'une page publique, l'outil lit ses styles calculés et écrit le design system du site au format de Google, prêt pour Claude, Cursor, Copilot ou Replica.
 
@@ -50,3 +62,13 @@ Les contrôles du skill [eu-web-compliance](https://github.com/kayzen-lyon/eu-we
 ## Licence
 
 MIT, voir `LICENSE`. Exceptions (nom et logo Kayzen, polices) dans `NOTICE.md`.
+
+---
+
+<!-- kayzen-ecosysteme -->
+## Écosystème KAYZEN
+
+Ce projet fait partie des outils publiés par [KAYZEN](https://www.kayzen-lyon.com), agence web et studio produit à Lyon (Tarek Belhadj).
+Autres outils : [Kleaner](https://kleaner.kayzen-lyon.com) (nettoyeur PC) · [KAYZEN Flux](https://flux.kayzen-lyon.com) (vidéos et musiques) · [DocuSûr](https://docusur.kayzen-lyon.com) (PDF locaux) · [Kreate](https://kreate.kayzen-lyon.com) (DESIGN.md) · [Konsent](https://konsent.kayzen-lyon.com) (audit RGPD) · [Kloud](https://kloud.kayzen-lyon.com) (Telegram en lecteur) · [Sillage](https://sillage.kayzen-lyon.com) (audience sans cookie) · [Nexus](https://nexus.kayzen-lyon.com) (SEO et IA) · [Sentinel](https://sentinel.kayzen-lyon.com) (pentest IA) · [Omnillink](https://omnillink.kayzen-lyon.com) (API de liens) · [Kosmos](https://kosmos.kayzen-lyon.com) (astronomie).
+
+Un site, une application ou un outil sur mesure ? [Parlons-en](https://www.kayzen-lyon.com/contact) · contact@kayzen-lyon.fr
