@@ -138,6 +138,8 @@ export const dictEn: Dict = {
       contact: { label: "Contact", desc: "Write to the team" },
     },
     app: {
+      email: "Secure email for Windows, test version",
+      uptosell: "B2B prospecting, every message approved",
       juris: "Legal assistant",
       crm: "Customer relationship tool installed by KAYZEN",
       inbox: "Mailbox sorting, in development",

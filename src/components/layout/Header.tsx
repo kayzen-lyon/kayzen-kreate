@@ -118,7 +118,7 @@ const tabTitle = (t: ReturnType<typeof useI18n>["t"], k: Tab) => (k === "kayzen"
 const AppsGrid = ({ className = "" }: { className?: string }) => {
   const { t } = useI18n();
   return (
-    <ul className={`grid grid-cols-3 gap-x-4 gap-y-3 ${className}`}>
+    <ul className={`grid grid-cols-4 gap-x-4 gap-y-3 ${className}`}>
       {FEATURED_APPS.map((app) => (
         <li key={app.id}>
           <a href={app.href} target="_blank" rel="noopener noreferrer" className="group block">

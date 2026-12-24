@@ -138,6 +138,8 @@ export const dictEs: Dict = {
       contact: { label: "Contacto", desc: "Escribir al equipo" },
     },
     app: {
+      email: "Correo seguro para Windows, versión de prueba",
+      uptosell: "Prospección B2B, cada mensaje aprobado",
       juris: "Asistente jurídico",
       crm: "Gestión de clientes instalada por KAYZEN",
       inbox: "Clasificación del correo, en desarrollo",

@@ -141,6 +141,8 @@ const fr = {
       contact: { label: "Contact", desc: "Écrire à l'équipe" },
     },
     app: {
+      email: "Messagerie sécurisée pour Windows, version de test",
+      uptosell: "Prospection B2B, chaque message validé",
       juris: "Assistant juridique",
       crm: "Relation client installée par KAYZEN",
       inbox: "Tri de boîte mail, en développement",
