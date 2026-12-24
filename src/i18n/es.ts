@@ -173,8 +173,8 @@ export const dictEs: Dict = {
 
   hero: {
     eyebrow: "Generador DESIGN.md de código abierto",
-    titleA: "El design system de un sitio,",
-    titleB: "medido en un DESIGN.md.",
+    titleA: "Obtén los colores, fuentes y espaciados de un sitio web",
+    titleB: "en un archivo listo para tu IA.",
     lede: "Pega una URL: la página se abre en un navegador real, sus estilos calculados se leen en cuatro anchos de pantalla y obtienes un DESIGN.md en el formato de Google, listo para Claude, Cursor o Copilot.",
     appointment: "Reservar un intercambio de 30 min",
     proof: ["Licencia MIT", "Sin cuenta ni créditos", "5 formatos", "Contrastes WCAG"],

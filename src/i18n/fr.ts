@@ -176,8 +176,8 @@ const fr = {
 
   hero: {
     eyebrow: "Générateur DESIGN.md open source",
-    titleA: "Le design system d'un site,",
-    titleB: "mesuré en DESIGN.md.",
+    titleA: "Récupérez les couleurs, polices et espacements d'un site web",
+    titleB: "dans un fichier prêt pour votre IA.",
     lede: "Collez une adresse : la page s'ouvre dans un vrai navigateur, ses styles calculés sont lus à quatre largeurs d'écran, et vous repartez avec un DESIGN.md au format Google, prêt pour Claude, Cursor ou Copilot.",
     appointment: "Réserver un échange de 30 min",
     proof: ["Licence MIT", "Sans compte ni crédits", "5 formats", "Contrastes WCAG"],
