@@ -9,7 +9,7 @@ import { EDITOR, HOST, REGISTRAR, REPO_URL, SITE_URL } from "@/lib/site";
 
 const UPDATED = "15 décembre 2026";
 
-const Page = ({ title, children }: { title: string; children: ReactNode }) => (
+const Page = ({ title, updated = UPDATED, children }: { title: string; updated?: string; children: ReactNode }) => (
   <section className="kz-surface-base py-[var(--section-y)]" aria-labelledby="legal-title">
     <div className="kz-container max-w-[820px] grid gap-8">
       <KzEyebrow>Informations</KzEyebrow>
@@ -17,11 +17,29 @@ const Page = ({ title, children }: { title: string; children: ReactNode }) => (
         {title}
       </h1>
       <div className="prose max-w-none">
-        <p>Dernière mise à jour : {UPDATED}</p>
+        <p>Dernière mise à jour : {updated}</p>
         {children}
       </div>
     </div>
   </section>
+);
+
+export const Accessibilite = () => (
+  <Page title="Déclaration d’accessibilité" updated="24 décembre 2026">
+    <h2>Engagement</h2>
+    <p>KAYZEN souhaite que Kreate soit utilisable par toutes les personnes, y compris celles qui naviguent au clavier, avec un lecteur d’écran ou en agrandissant le texte. Cette déclaration est publiée par bonne pratique.</p>
+    <h2>État de conformité</h2>
+    <p>Kreate n’a pas encore fait l’objet d’un audit complet selon le RGAA 4.1.2. Aucun taux de conformité ne peut donc être annoncé à ce jour.</p>
+    <h2>Contrôles et réglages</h2>
+    <p>La page d’accueil est contrôlée automatiquement avec Konforme, l’outil d’audit de KAYZEN. Un contrôle automatique ne couvre qu’une partie des critères : il ne remplace pas un audit humain.</p>
+    <p>Un panneau de réglages permet d’adapter l’affichage, par exemple la taille du texte et le contraste.</p>
+    <h2>Signaler un obstacle</h2>
+    <p>Un contenu ou une fonction vous est inaccessible ? Écrivez-nous en indiquant la page et la difficulté rencontrée. Nous vous répondrons et chercherons une solution ou un autre moyen d’accès.</p>
+    <p>Adresse électronique : <a href="mailto:contact@kayzen-lyon.fr">contact@kayzen-lyon.fr</a>.</p>
+    <h2>Voies de recours</h2>
+    <p>Si notre réponse ne vous convient pas, vous pouvez saisir le Défenseur des droits, en ligne ou par courrier : Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07.</p>
+    <p><a href="https://formulaire.defenseurdesdroits.fr/">Formulaire en ligne du Défenseur des droits</a>.</p>
+  </Page>
 );
 
 export const MentionsLegales = () => (

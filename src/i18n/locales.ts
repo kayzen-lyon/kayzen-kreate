@@ -15,11 +15,11 @@ export type LocaleCode = Locale["code"];
 export const DEFAULT_LOCALE: Locale = LOCALES[0];
 
 /** Pages du site, communes à toutes les langues (chemin sans préfixe). */
-export const PAGES = ["/", "/formats", "/methode", "/api", "/comparatif", "/faq", "/open-source", "/galerie", "/mentions-legales", "/confidentialite"] as const;
+export const PAGES = ["/", "/formats", "/methode", "/api", "/comparatif", "/faq", "/open-source", "/galerie", "/mentions-legales", "/confidentialite", "/accessibilite"] as const;
 export type PagePath = (typeof PAGES)[number];
 
 /** Textes légaux : publiés en français seulement. */
-export const LEGAL_PAGES: readonly string[] = ["/mentions-legales", "/confidentialite"];
+export const LEGAL_PAGES: readonly string[] = ["/mentions-legales", "/confidentialite", "/accessibilite"];
 
 /** Sépare le préfixe de langue du reste du chemin. */
 export const splitPath = (pathname: string): { locale: Locale; page: string } => {

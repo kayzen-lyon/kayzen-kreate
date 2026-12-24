@@ -4,7 +4,7 @@ import { I18nProvider } from "@/i18n";
 import { splitPath } from "@/i18n/locales";
 import { Gallery } from "@/pages/Gallery";
 import { Home } from "@/pages/Home";
-import { Confidentialite, MentionsLegales } from "@/pages/Legal";
+import { Accessibilite, Confidentialite, MentionsLegales } from "@/pages/Legal";
 import { Api, Comparatif, Faq, Formats, Methode, NotFound, OpenSource } from "@/pages/Pages";
 
 export const VIEWS: Record<string, ComponentType> = {
@@ -21,6 +21,7 @@ export const VIEWS: Record<string, ComponentType> = {
 export const LEGAL_VIEWS: Record<string, ComponentType> = {
   "/mentions-legales": MentionsLegales,
   "/confidentialite": Confidentialite,
+  "/accessibilite": Accessibilite,
 };
 
 /** `pathname` est fourni au prérendu ; dans le navigateur, on lit l'adresse. */

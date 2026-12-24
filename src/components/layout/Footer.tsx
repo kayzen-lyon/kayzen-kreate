@@ -52,6 +52,7 @@ export const Footer = () => {
   const legal: L[] = [
     { label: f.links.legal, href: "/mentions-legales", fr: true },
     { label: f.links.privacy, href: "/confidentialite", fr: true },
+    { label: f.links.accessibility, href: "/accessibilite", fr: true },
   ];
   const linkAttrs = (l: L) => ({
     ...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {}),
