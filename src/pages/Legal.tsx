@@ -52,7 +52,6 @@ export const MentionsLegales = () => (
     <ul>
       <li>Forme juridique : {EDITOR.legalForm}</li>
       <li>Siège social : {EDITOR.registeredOffice}</li>
-      <li>Locaux : {EDITOR.premises}</li>
       <li>SIRET : {EDITOR.siret} · SIREN : {EDITOR.siren}</li>
       <li>Code APE : {EDITOR.ape}</li>
       <li>{EDITOR.vat}</li>
@@ -86,7 +85,7 @@ export const Confidentialite = () => (
   <Page title="Politique de confidentialité">
     <h2>Responsable du traitement</h2>
     <p>
-      {EDITOR.director}, entrepreneur individuel ({EDITOR.name}), {EDITOR.registeredOffice}. Contact : <a href={`mailto:${EDITOR.email}`}>{EDITOR.email}</a>.
+      {EDITOR.name} EI, entreprise individuelle, {EDITOR.registeredOffice}. Contact : <a href={`mailto:${EDITOR.email}`}>{EDITOR.email}</a>.
     </p>
     <h2>Ce que le site ne fait pas</h2>
     <p>Pas de compte, pas de cookie, pas de mesure d'audience, pas de publicité, pas de script ni de police chargés depuis un autre domaine.</p>

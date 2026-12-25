@@ -6,9 +6,8 @@ export const SITE_URL = "https://kreate.kayzen-lyon.com";
 
 export const EDITOR = {
   name: "KAYZEN",
-  director: "Tarek BELHADJ",
+  director: "M. BELHADJ",
   registeredOffice: "6 rue Pierre Termier, 69009 Lyon, France",
-  premises: "6 Rue de Bourgogne, 69009 Lyon, France",
   legalForm: "Entreprise individuelle (micro-entreprise)",
   siret: "493 857 262 00098",
   siren: "493 857 262",
