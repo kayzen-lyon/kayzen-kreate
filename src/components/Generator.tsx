@@ -308,6 +308,9 @@ const Result = ({ result }: { result: ExtractResult }) => {
             {host}
           </h2>
           <p className="mt-1 text-sm text-kz-muted">{r.counts(Object.keys(tokens.colors).length, Object.keys(tokens.typography).length, Object.keys(tokens.components).length)}</p>
+          <p className="mt-1 break-words text-sm text-kz-muted">
+            {r.pages}: <span className="font-kz-mono">{tokens.source.pages.map((p) => new URL(p).pathname).join(" · ")}</span>
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <KzButton variant="ghost" size="sm" onClick={async () => (await copyText(window.location.href)) && flashShared(true)}>
@@ -415,6 +418,35 @@ const Result = ({ result }: { result: ExtractResult }) => {
               ))}
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div>
+          <h3 className="mb-3 font-kz-mono text-kz-label text-kz-muted">{r.componentsTitle}</h3>
+          <ul className="grid gap-2 text-sm">
+            {Object.entries(tokens.componentUse).map(([name, use]) => (
+              <li key={name} className="flex flex-wrap justify-between gap-x-4 border-b border-border pb-2">
+                <span className="font-kz-mono">{name}</span>
+                <span className="text-kz-muted">{[r.seen(use.count), ...Object.keys(tokens.componentStates[name] ?? {})].join(" · ")}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="mb-1 font-kz-mono text-kz-label text-kz-muted">{r.themeTitle[tokens.theme.measured === "light" ? "dark" : "light"]}</h3>
+          <p className="mb-3 text-xs text-kz-muted">{r.themeNote}</p>
+          <ul className="grid gap-2 text-sm">
+            {Object.entries(tokens.theme.derived).map(([name, value]) => (
+              <li key={name} className="flex items-center justify-between gap-4 border-b border-border pb-2">
+                <span className="flex items-center gap-2 font-kz-mono">
+                  <span aria-hidden="true" className="size-5 rounded-full border border-border" style={{ backgroundColor: value }} />
+                  {name}
+                </span>
+                <span className="font-kz-mono text-kz-muted">{value}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

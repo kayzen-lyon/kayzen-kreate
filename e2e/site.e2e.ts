@@ -49,12 +49,13 @@ test("analyse en mode local, historique et export PNG", async ({ page }) => {
   await page.route("**/api/render?**", (r) =>
     r.fulfill({
       contentType: "text/html; charset=utf-8",
-      body: `<!doctype html><html><head><style>
+      body: `<!doctype html><html><head><base href="${new URL(r.request().url()).searchParams.get("url")}"><style>
+        button:hover{background:#0847c0}
         body{margin:0;font:16px/1.5 Georgia,serif;color:#1d2433;background:#fafaf7}
         h1{font:700 48px/1.1 Georgia,serif;letter-spacing:-1px} h2{font:600 28px/1.2 Georgia,serif}
         a{color:#0b5fff} button{background:#0b5fff;color:#fff;border:0;border-radius:8px;padding:12px 20px}
         .card{background:#fff;border:1px solid #e3e3dc;border-radius:12px;padding:24px;margin:16px}
-      </style></head><body><header><nav><a href="#">Accueil</a> <a href="#">Prix</a></nav></header>
+      </style></head><body><header><nav><a href="#">Accueil</a> <a href="/prix">Prix</a></nav></header>
       <main><h1>Fixture de test</h1><p>Un paragraphe de texte courant pour la mesure.</p><button>Commencer</button>
       <section class="card"><h2>Carte</h2><p>Contenu de carte.</p><a href="#">Lien</a></section></main>
       <footer><p>Pied de page</p></footer></body></html>`,
@@ -64,6 +65,8 @@ test("analyse en mode local, historique et export PNG", async ({ page }) => {
   await page.getByLabel("Adresse du site à analyser").fill("https://fixture.example/");
   await page.getByRole("button", { name: "Générer le DESIGN.md" }).click();
   await expect(page.locator("#result-title")).toHaveText("fixture.example", { timeout: 45_000 });
+  await expect(page.locator("#resultat")).toContainText("/ · /prix");
+  await expect(page.locator("#resultat li", { hasText: "button-primary" }).first()).toContainText("vu 2 fois · hover");
 
   await page.getByRole("button", { name: "Garder sur cet appareil" }).click();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("kz-history") ?? "[]").length)).toBe(1);

@@ -4,13 +4,10 @@
  * un thème clair et un thème sombre, et 4,5:1 pour toute couleur de texte : le thème
  * non mesuré est calculé, les couleurs trop faibles sont corrigées, et le fichier le dit.
  */
-import { composite, contrast, distance, hexToRgba, hsl, luminance, parseColor, toHex, type Rgba } from "./color";
+import { AA, BLACK, composite, contrast, distance, hexToRgba, hsl, luminance, mix, parseColor, readable, toHex, WHITE, type Rgba } from "./color";
 import { DIAGRAM_TEMPLATE } from "./diagram-template";
 import type { DesignTokens } from "./types";
 
-const AA = 4.5;
-const BLACK = hexToRgba("#000000");
-const WHITE = hexToRgba("#FFFFFF");
 /** Gris par défaut de la compétence, quand le site ne donne pas de couleur utilisable. */
 const DARK = hexToRgba("#1C1B19");
 const LIGHT = hexToRgba("#FAFAF7");
@@ -39,19 +36,6 @@ const fontKey = (f: string) =>
     .toLowerCase()
     .replace(/^geistsans$/, "geist");
 const googleFont = (f: string | null) => (f ? GOOGLE_FONTS.find((g) => fontKey(g) === fontKey(f)) : undefined);
-
-/** `ratio` de `a`, le reste de `b`. */
-const mix = (a: Rgba, b: Rgba, ratio: number) => hexToRgba(toHex(composite({ ...a, a: ratio }, b)));
-
-/** Fonce ou éclaircit une couleur juste assez pour atteindre `min` sur le fond. */
-const readable = (c: Rgba, bg: Rgba, min = AA) => {
-  const pole = contrast(BLACK, bg) >= contrast(WHITE, bg) ? BLACK : WHITE;
-  for (let r = 1; r > 0; r -= 0.02) {
-    const out = mix(c, pole, r);
-    if (contrast(out, bg) >= min) return out;
-  }
-  return pole;
-};
 
 const rgba = (c: Rgba, a: string) => `rgba(${c.r},${c.g},${c.b},${a})`;
 const hex = (c: Rgba) => toHex(c).toLowerCase();

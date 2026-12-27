@@ -26,6 +26,22 @@ const oklabToRgb = (L: number, a: number, b: number, alpha: number): Rgba => {
   };
 };
 
+/** CIELAB (D50) → sRGB, matrices de CSS Color 4 avec adaptation de Bradford incluse. */
+const labToRgb = (L: number, a: number, b: number, alpha: number): Rgba => {
+  const fy = (L + 16) / 116;
+  const inv = (f: number) => (f ** 3 > 216 / 24389 ? f ** 3 : (116 * f - 16) / (24389 / 27));
+  const x = inv(fy + a / 500) * 0.9642956764;
+  const y = L > 8 ? fy ** 3 : L / (24389 / 27);
+  const z = inv(fy - b / 200) * 0.8251046025;
+  const channel = (v: number) => Math.round(clamp01(fromLinear(v)) * 255);
+  return {
+    r: channel(3.1341359569 * x - 1.6173863321 * y - 0.4906619460 * z),
+    g: channel(-0.9787954765 * x + 1.9162543774 * y + 0.0334427312 * z),
+    b: channel(0.0719553580 * x - 0.2289768264 * y + 1.4053860351 * z),
+    a: alpha,
+  };
+};
+
 const num = (s: string, percentScale = 1) => {
   const t = s.trim();
   if (t === "none") return 0;
@@ -80,6 +96,13 @@ export const parseColor = (input: string | undefined | null): Rgba | null => {
     const C = num(values[1]!, 0.4);
     const H = (num(values[2]!, 1) * Math.PI) / 180;
     return oklabToRgb(L, C * Math.cos(H), C * Math.sin(H), alpha ? num(alpha, 1) : 1);
+  }
+  if (fn === "lch" || fn === "lab") {
+    const { values, alpha } = parts(body);
+    const L = num(values[0]!, 100);
+    const [p, q] = [num(values[1]!, fn === "lch" ? 150 : 125), num(values[2]!, 125)];
+    const [a, b] = fn === "lch" ? [p * Math.cos((q * Math.PI) / 180), p * Math.sin((q * Math.PI) / 180)] : [p, q];
+    return labToRgb(L, a, b, alpha ? num(alpha, 1) : 1);
   }
   if (fn === "oklab") {
     const { values, alpha } = parts(body);
@@ -138,3 +161,35 @@ export const distance = (a: Rgba, b: Rgba) => {
 };
 
 export const hexToRgba = (hex: string): Rgba => parseColor(hex) ?? { r: 0, g: 0, b: 0, a: 1 };
+
+export const AA = 4.5;
+export const BLACK: Rgba = { r: 0, g: 0, b: 0, a: 1 };
+export const WHITE: Rgba = { r: 255, g: 255, b: 255, a: 1 };
+
+/** `ratio` de `a`, le reste de `b`. */
+export const mix = (a: Rgba, b: Rgba, ratio: number) => hexToRgba(toHex(composite({ ...a, a: ratio }, b)));
+
+/** Fonce ou éclaircit une couleur juste assez pour atteindre `min` sur le fond. */
+export const readable = (c: Rgba, bg: Rgba, min = AA) => {
+  const pole = contrast(BLACK, bg) >= contrast(WHITE, bg) ? BLACK : WHITE;
+  for (let r = 1; r > 0; r -= 0.02) {
+    const out = mix(c, pole, r);
+    if (contrast(out, bg) >= min) return out;
+  }
+  return pole;
+};
+
+const HUES: [number, string][] = [[12, "red"], [28, "burnt orange"], [42, "orange"], [55, "amber"], [70, "yellow"], [95, "lime"], [165, "green"], [185, "teal"], [205, "cyan"], [230, "blue"], [255, "indigo"], [290, "purple"], [330, "magenta"], [348, "rose"], [361, "red"]];
+
+/** Nom courant d'une couleur, pour la prose : « deep blue », « pale grey ». */
+export const colorName = (c: Rgba) => {
+  const { h, s, l } = hsl(c);
+  if (l > 0.985) return "white";
+  if (l < 0.03) return "black";
+  const tone = l < 0.16 ? "near-black " : l < 0.34 ? "deep " : l > 0.9 ? "pale " : l > 0.72 ? "light " : "";
+  // Les teintes très claires ou très sombres affichent une saturation HSL trompeuse.
+  const chroma = (Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b)) / 255;
+  if (chroma < 0.04) return `${tone}grey`;
+  const hue = HUES.find(([max]) => h < max)![1];
+  return chroma < 0.14 || s < 0.18 ? `${tone}${hue}-grey` : `${tone}${hue}`;
+};

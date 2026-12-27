@@ -20,7 +20,7 @@ En ligne : https://kreate.kayzen-lyon.com
 
 | Fichier | Contenu |
 |---|---|
-| `DESIGN.md` | Front matter YAML (couleurs, typographie, arrondis, espacements, composants, mouvement) et sections Overview, Colors, Typography, Layout, Elevation, Shapes, Motion, Components, Accessibility, Do's and Don'ts, Known gaps |
+| `DESIGN.md` | Front matter YAML (couleurs, typographie, arrondis, espacements, composants et leurs états, mouvement) et sections Overview, Colors (avec un thème opposé déduit), Typography, Layout, Elevation & Depth, Shapes, Motion, Voice & Content Strategy, Components, Accessibility, Do's and Don'ts, Agent Prompt Guide, Known gaps |
 | `tokens.css` | Variables CSS |
 | `tailwind.theme.js` | Thème Tailwind |
 | `tokens.json` | Jetons au format DTCG |
@@ -31,7 +31,7 @@ L'analyse est déterministe, sans modèle d'IA : regroupement des couleurs et at
 
 ## Deux modes de mesure
 
-1. **Navigateur distant** (Cloudflare Browser Rendering) : la page est ouverte avec ses scripts, défilée, puis mesurée à 4 largeurs (375, 768, 1024, 1440 px). Le résultat est gardé 7 jours en cache.
+1. **Navigateur distant** (Cloudflare Browser Rendering) : la page est ouverte avec ses scripts, défilée, puis mesurée à 4 largeurs (375, 768, 1024, 1440 px). Jusqu'à 3 autres pages du site, prises dans ses liens, sont mesurées à 1440 px dans la même session ; une page qui échoue ou dépasse 12 s est ignorée. Le résultat est gardé 7 jours en cache.
 2. **Mode local**, utilisé automatiquement quand le quota gratuit du navigateur distant est épuisé : le Worker sert la page **sans ses scripts** dans une iframe isolée de même origine, et votre navigateur la mesure. Les feuilles de style passent par un relais (`/api/css`) parce que beaucoup de sites interdisent leur CSS aux autres domaines. Limite : le contenu construit en JavaScript n'apparaît pas.
 
 ## API

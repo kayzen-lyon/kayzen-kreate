@@ -9,6 +9,9 @@ export type NodeKind =
   | "h6"
   | "body"
   | "small"
+  | "text"
+  | "label"
+  | "code"
   | "link"
   | "button"
   | "input"
@@ -44,7 +47,16 @@ export type RawNode = {
   /** Fond effectivement visible derrière l'élément (premier ancêtre opaque). */
   backdrop: string;
   s: RawStyle;
+  /** overlay : bandeau de cookies ou boîte de dialogue, écarté des composants. */
+  zone?: "header" | "footer" | "main" | "overlay";
+  /** Ce que les règles CSS :hover, :active et :focus changent sur cet élément, variables résolues. */
+  states?: NodeStates;
+  /** Rang de la page d'où vient l'élément (0 : la page demandée). */
+  page?: number;
 };
+
+export type StateName = "hover" | "active" | "focus";
+export type NodeStates = Partial<Record<StateName, Record<string, string>>>;
 
 export type ColorUse = { color: string; weight: number; use: "text" | "bg" | "border"; backdrop: string };
 
@@ -56,6 +68,10 @@ export type ResponsiveSample = {
   paddingX: number | null;
   navLinksVisible: number;
   menuToggleVisible: boolean;
+  /** Nombre de colonnes le plus courant parmi les grilles larges. */
+  gridColumns?: number | null;
+  /** Boutons et champs visibles, et combien passent sous 44 et 24 px. */
+  targets?: { total: number; under44: number; under24: number };
 };
 
 /** Rôle de l'élément qui porte une transition ou une animation. */
@@ -94,6 +110,18 @@ export type RawCapture = {
   responsive: ResponsiveSample[];
   /** Absent des captures antérieures à la version 0.2 du moteur. */
   motion?: RawMotion;
+  /* Absents des captures antérieures à la version 0.3 du moteur. */
+  /** Adresses internes trouvées dans la page, menu d'abord. */
+  links?: string[];
+  /** Éléments positionnés avec un z-index. */
+  layers?: { z: number; el: string; position: string }[];
+  opacities?: number[];
+  /** Marges intérieures verticales des sections pleine largeur. */
+  sections?: number[];
+  /** Couleurs d'état déclarées en variables CSS (--success, --destructive…). */
+  statusColors?: { role: string; variable: string; color: string }[];
+  /** Pages mesurées, la page demandée en premier. */
+  pages?: string[];
 };
 
 export type TypeToken = {
@@ -131,7 +159,7 @@ export type MotionTokens = {
 export type DesignTokens = {
   name: string;
   description: string;
-  source: { url: string; title: string; extractedAt: string; pagesAnalyzed: number; engine: string };
+  source: { url: string; title: string; extractedAt: string; pagesAnalyzed: number; pages: string[]; engine: string };
   colors: Record<string, string>;
   colorNotes: Record<string, string>;
   typography: Record<string, TypeToken>;
@@ -147,7 +175,29 @@ export type DesignTokens = {
   contrast: ContrastCheck[];
   /** Absent des résultats antérieurs à la version 0.2 du moteur. */
   motion?: MotionTokens;
+  borderWidths: Record<string, string>;
+  opacity: number[];
+  zIndex: { z: number; el: string[]; position: string[] }[];
+  /** Thème opposé, calculé (non mesuré) à partir de la palette. */
+  theme: { measured: "light" | "dark"; derived: Record<string, string>; contrast: ContrastCheck[] };
+  componentStates: Record<string, NodeStates>;
+  componentUse: Record<string, { count: number; pages: number; width: number; height: number }>;
+  /** Où chaque jeton a été vu. */
+  usage: { spacing: Record<string, string[]>; rounded: Record<string, string[]>; typography: Record<string, string[]> };
+  /** Pile de polices déclarée par le site, par famille. */
+  fontStacks: Record<string, string>;
+  sectionPadding: { px: number; count: number }[];
+  voice: Voice;
+  /** Nombre d'éléments mesurés par type. */
+  coverage: Record<string, number>;
   gaps: string[];
+};
+
+export type LetterCase = "sentence case" | "title case" | "uppercase" | "mixed";
+export type Voice = {
+  lang: string;
+  headings: { case: LetterCase } | null;
+  buttons: { case: LetterCase; words: number; labels: string[] } | null;
 };
 
 export type GeneratedFiles = {

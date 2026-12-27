@@ -11,6 +11,7 @@
 import puppeteer from "@cloudflare/puppeteer";
 import { analyze, ENGINE_VERSION } from "../src/engine/analyze";
 import { collectInPage, prepareInPage, sampleResponsiveInPage } from "../src/engine/collect";
+import { mergeCaptures, pickPages, type PageCapture } from "../src/engine/pages";
 import { renderAll } from "../src/engine/render";
 import type { ExtractResult, RawCapture, ResponsiveSample } from "../src/engine/types";
 import { checkUrl } from "../src/engine/validate-url";
@@ -68,10 +69,9 @@ const getBrowser = async (env: Env) => {
 const capture = async (env: Env, url: string): Promise<RawCapture> => {
   const browser = await getBrowser(env);
   const pages: { close: () => Promise<void> }[] = [];
-  try {
+  const open = async (target: string, light: boolean) => {
     const page = await browser.newPage();
     pages.push(page);
-    const ua = await browser.userAgent();
     await page.setUserAgent(`${ua} ${USER_AGENT_SUFFIX}`);
     await page.setViewport({ width: 1440, height: 900 });
     // Revalide chaque navigation (redirections HTTP ou JavaScript comprises) :
@@ -83,20 +83,41 @@ const capture = async (env: Env, url: string): Promise<RawCapture> => {
         void req.abort("blockedbyclient");
         return;
       }
+      if (light && ["image", "media"].includes(req.resourceType())) {
+        void req.abort("blockedbyclient");
+        return;
+      }
       void req.continue();
     });
-    const res = await page.goto(url, { waitUntil: "networkidle2", timeout: 30_000 });
+    const res = await page.goto(target, light ? { waitUntil: "load", timeout: 12_000 } : { waitUntil: "networkidle2", timeout: 30_000 });
     if (!res) throw new Error("Le site n'a pas répondu.");
     if (res.status() >= 400) throw new Error(`Le site a répondu ${res.status()}.`);
     await page.evaluate(prepareInPage);
+    return page;
+  };
+  /** Page secondaire : sans ses images, et ignorée si elle échoue ou traîne. */
+  const captureExtra = async (target: string): Promise<PageCapture | null> => {
+    try {
+      const page = await open(target, true);
+      return { ...(await page.evaluate(collectInPage)), url: page.url() };
+    } catch (err) {
+      console.warn("extra page skipped", target, err instanceof Error ? err.message : err);
+      return null;
+    }
+  };
+  let ua = "";
+  try {
+    ua = await browser.userAgent();
+    const page = await open(url, false);
     const base = await page.evaluate(collectInPage);
+    const extras = Promise.all(pickPages(base.links ?? [], page.url()).map(captureExtra));
     const responsive: ResponsiveSample[] = [];
     for (const width of WIDTHS) {
       await page.setViewport({ width, height: 900 });
       await new Promise((r) => setTimeout(r, 350));
       responsive.push(await page.evaluate(sampleResponsiveInPage));
     }
-    return { ...base, url: page.url(), responsive };
+    return mergeCaptures({ ...base, url: page.url(), responsive }, (await extras).filter((c) => c !== null));
   } finally {
     await Promise.all(pages.map((p) => p.close().catch(() => {})));
     await browser.close().catch(() => browser.disconnect());

@@ -20,7 +20,7 @@ type File = (typeof FILES)[number];
 const asTokens = (s: Snapshot) =>
   ({
     name: s.host,
-    source: { url: s.url, title: s.host, extractedAt: s.measuredAt, pagesAnalyzed: 1, engine: "Kreate" },
+    source: { url: s.url, title: s.host, extractedAt: s.measuredAt, pagesAnalyzed: 1, pages: [s.url], engine: "Kreate" },
     colors: s.colors,
     typography: s.typography,
     fonts: s.fonts,

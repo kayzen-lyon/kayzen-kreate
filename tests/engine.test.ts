@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { analyze } from "../src/engine/analyze";
+import { analyze, cleanShadow } from "../src/engine/analyze";
 import { contrast, parseColor, toHex } from "../src/engine/color";
 import { diagramSlug, renderDiagramProfile } from "../src/engine/diagram-profile";
 import { classifyEasing, reviewMotion } from "../src/engine/motion";
+import { mergeCaptures, pickPages } from "../src/engine/pages";
 import { renderAll } from "../src/engine/render";
 import type { RawCapture, RawNode, RawStyle } from "../src/engine/types";
 import { checkUrl } from "../src/engine/validate-url";
@@ -66,6 +67,8 @@ describe("couleurs", () => {
     expect(toHex(parseColor("#fff")!)).toBe("#FFFFFF");
     expect(toHex(parseColor("oklch(1 0 0)")!)).toBe("#FFFFFF");
     expect(parseColor("transparent")).toBeNull();
+    expect(toHex(parseColor("lch(100 0 0)")!)).toBe("#FFFFFF");
+    expect(toHex(parseColor("lab(54.29 80.81 69.89)")!)).toBe("#FF0000");
   });
   it("calcule le contraste WCAG", () => {
     expect(Math.round(contrast(parseColor("#000")!, parseColor("#fff")!))).toBe(21);
@@ -111,6 +114,69 @@ describe("rendu", () => {
     expect(files["tokens.css"]).toContain("--color-primary: #B7481F;");
     expect(() => JSON.parse(files["tokens.json"])).not.toThrow();
     expect(files["DESIGN-SYSTEM.md"]).toContain("# Design system");
+  });
+});
+
+describe("plusieurs pages", () => {
+  const at = (paths: string[]) => paths.map((p) => `https://www.exemple.fr${p}`);
+  it("prend une page par rubrique et écarte les doublons, les comptes et les fichiers", () => {
+    const links = at(["/", "/home", "/blog/a", "/blog/b", "/login", "/cgv", "/plaquette.pdf", "/tarifs/", "/tarifs", "/contact"]);
+    expect(pickPages(links, "https://www.exemple.fr/")).toEqual(at(["/blog/a", "/tarifs/", "/contact"]));
+  });
+  it("reste dans la langue de la page demandée", () => {
+    expect(pickPages(at(["/fr", "/pricing", "/en/pricing"]), "https://www.exemple.fr/en")).toEqual(at(["/en/pricing"]));
+  });
+  it("réunit les éléments et garde la page demandée comme référence", () => {
+    const { responsive: _, ...extra } = capture;
+    const m = mergeCaptures(capture, [{ ...extra, url: "https://www.exemple.fr/tarifs", title: "Tarifs", canvas: "rgb(0, 0, 0)" }, { ...extra }]);
+    expect(m.pages).toEqual(at(["/", "/tarifs"]));
+    expect(m).toMatchObject({ title: "Exemple", canvas: "rgb(255, 255, 255)" });
+    expect(analyze(m).componentUse["button-primary"]).toMatchObject({ count: 2, pages: 2 });
+  });
+});
+
+describe("composants, états et thème déduit", () => {
+  const blue = (zone: RawNode["zone"], color: string, text: string): RawNode => ({ ...node("link", { color }, text), tag: "a", zone });
+  const button = capture.nodes.find((n) => n.kind === "button")!;
+  const cookie: RawNode = { ...node("button", { backgroundColor: "rgb(0, 128, 0)", color: "rgb(255, 255, 255)", height: 60, width: 900 }, "Tout accepter"), zone: "overlay" };
+  const t = analyze({
+    ...capture,
+    nodes: [
+      ...capture.nodes.filter((n) => n !== button),
+      { ...button, states: { hover: { "background-color": "rgb(150, 50, 20)" } } },
+      cookie,
+      cookie,
+      blue("footer", "rgb(200, 200, 200)", "Mentions du pied de page"),
+      blue("footer", "rgb(200, 200, 200)", "Plan du site"),
+      blue("main", "rgb(0, 90, 200)", "Lire"),
+    ],
+  });
+  it("prend la couleur des liens dans le contenu et ignore le bandeau de cookies", () => {
+    expect(t.colors.link).toBe("#005AC8");
+    expect(t.colors.primary).toBe("#B7481F");
+    expect(t.voice.buttons?.labels).not.toContain("Tout accepter");
+  });
+  it("garde l'état survol du bouton", () => {
+    expect(t.componentStates["button-primary"]?.hover?.["background-color"]).toBe("#963214");
+    expect(renderAll(t)["DESIGN.md"]).toContain("button-primary-hover:");
+  });
+  it("prend un bouton noir comme action principale plutôt qu'une couleur vue ailleurs", () => {
+    const black = { ...button, s: { ...button.s, backgroundColor: "rgb(10, 10, 10)" } };
+    expect(analyze({ ...capture, nodes: capture.nodes.map((n) => (n === button ? black : n)) }).colors.primary).toBe("#0A0A0A");
+  });
+  it("déduit un thème opposé lisible", () => {
+    expect(t.theme.measured).toBe("light");
+    const c = (k: string) => parseColor(t.theme.derived[k]!)!;
+    for (const k of ["ink", "body", "link"]) expect(contrast(c(k), c("canvas")), k).toBeGreaterThanOrEqual(4.5);
+  });
+  it("retire les couches d'ombre transparentes", () => {
+    expect(cleanShadow("rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 8px 0px")).toBe("rgba(0, 0, 0, 0.1) 0px 4px 8px 0px");
+  });
+  it("n'écrit que des références de jetons qui existent dans l'en-tête", () => {
+    const front = renderAll(t)["DESIGN.md"].split("\n---\n")[0]!;
+    const refs = [...front.matchAll(/\{([a-z]+)\.([a-z0-9-]+)\}/gi)];
+    expect(refs.length).toBeGreaterThan(5);
+    for (const [ref, group, key] of refs) expect(front, ref).toMatch(new RegExp(`\\n${group}:\\n(?: .*\\n)*? {2}"?${key}"?:`));
   });
 });
 
@@ -217,7 +283,7 @@ describe("mouvement", () => {
     const files = renderAll(t);
     expect(files["DESIGN.md"]).toContain("## Motion");
     expect(files["DESIGN.md"]).toContain("### Motion review");
-    expect(files["DESIGN.md"]).toMatch(/\nmotion:\n {2}duration:\n {4}fast: "150ms"/);
+    expect(files["DESIGN.md"]).toMatch(/\nmotion:\n {2}button-state:\n {4}duration: "150ms"\n {4}delay: "0ms"\n {4}timingFunction: ease\n/);
     expect(files["tokens.css"]).toContain("--duration-fast: 150ms;");
     expect(files["tokens.css"]).toContain("--ease-out: cubic-bezier(0.23, 1, 0.32, 1);");
     expect(files["tailwind.theme.js"]).toContain("transitionTimingFunction");
