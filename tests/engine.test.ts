@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { analyze } from "../src/engine/analyze";
 import { contrast, parseColor, toHex } from "../src/engine/color";
+import { diagramSlug, renderDiagramProfile } from "../src/engine/diagram-profile";
 import { classifyEasing, reviewMotion } from "../src/engine/motion";
 import { renderAll } from "../src/engine/render";
 import type { RawCapture, RawNode, RawStyle } from "../src/engine/types";
@@ -110,6 +111,48 @@ describe("rendu", () => {
     expect(files["tokens.css"]).toContain("--color-primary: #B7481F;");
     expect(() => JSON.parse(files["tokens.json"])).not.toThrow();
     expect(files["DESIGN-SYSTEM.md"]).toContain("# Design system");
+  });
+});
+
+describe("profil diagram-design", () => {
+  const tokens = analyze(capture, new Date("2026-12-03"));
+  const roles = (md: string) =>
+    Object.fromEntries([...md.matchAll(/^\| `([a-z0-9-]+)` \| [^|]+ \| `([^`]+)` \| `([^`]+)` \|$/gm)].map((m) => [m[1]!, { light: m[2]!, dark: m[3]! }]));
+  const cases: [string, Record<string, string>][] = [
+    ["site clair", tokens.colors],
+    ["site sombre", { primary: "#5E6AD2", canvas: "#08090A", ink: "#F7F8F8", body: "#8A8F98" }],
+    ["accent trop pâle", { primary: "#FFE600", canvas: "#FFFFFF", ink: "#000000" }],
+    ["fond moyen", { primary: "#808080", canvas: "#777777", ink: "#7A7A7A" }],
+    ["titres illisibles sur le fond", { canvas: "#FFFFFF", ink: "#FFFFFF", inverse: "#0D1738" }],
+    ["fond seul", { canvas: "#FFFFFF" }],
+  ];
+  it.each(cases)("%s : tout texte atteint 4,5:1 dans les deux thèmes", (_, colors) => {
+    const md = renderDiagramProfile({ ...tokens, colors });
+    const r = roles(md);
+    expect(md).not.toMatch(/\{\{|undefined|NaN/);
+    for (const skin of ["light", "dark"] as const)
+      for (const k of ["ink", "muted", "soft", "accent", "link"]) expect(contrast(parseColor(r[k]![skin])!, parseColor(r.paper![skin])!), `${skin} ${k}`).toBeGreaterThanOrEqual(4.5);
+  });
+  it("garde les valeurs mesurées et signale les corrections", () => {
+    const md = renderDiagramProfile(tokens);
+    expect(md.startsWith("<!-- diagram-design-profile\nname: exemple.fr\nslug: exemple-fr\nsource-url: https://www.exemple.fr/\n")).toBe(true);
+    expect(roles(md)).toMatchObject({ accent: { light: "#b7481f" }, paper: { light: "#fafaf7" }, ink: { light: "#1f2937" } });
+    expect(md).toContain("pure white is avoided");
+  });
+  it("met la couleur d'un site sombre dans le thème sombre", () => {
+    expect(roles(renderDiagramProfile({ ...tokens, colors: cases[1]![1] })).paper!.dark).toBe("#08090a");
+  });
+  it("reprend les polices Google et remplace les autres", () => {
+    const md = renderDiagramProfile({ ...tokens, fonts: { display: "sohne-var", body: "__Inter_a1b2c3", loaded: [] } });
+    expect(md).toContain("| `title` | Instrument Serif |");
+    expect(md).toContain("| `node-name` | Inter |");
+    expect(md).toContain("family=Inter:wght@400;500;600;700");
+  });
+  it("ne laisse pas un nom de police ou de domaine casser le fichier", () => {
+    const md = renderDiagramProfile({ ...tokens, source: { ...tokens.source, url: "https://xn--caf-dma.fr/" }, fonts: { display: "A`\n| x | --> <b>", body: null, loaded: [] } });
+    expect(md.match(/-->/g)).toHaveLength(1);
+    expect(md).not.toContain("<b>");
+    expect(diagramSlug("xn--caf-dma.fr")).toMatch(/^[a-z0-9][a-z0-9-]{0,63}$/);
   });
 });
 

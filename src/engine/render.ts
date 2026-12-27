@@ -5,6 +5,7 @@
  * exports prêts à coller (variables CSS, thème Tailwind, jetons DTCG, contexte
  * Replica).
  */
+import { renderDiagramProfile } from "./diagram-profile";
 import { bezierOf } from "./motion";
 import type { DesignTokens, GeneratedFiles } from "./types";
 
@@ -404,4 +405,5 @@ export const renderAll = (t: DesignTokens): GeneratedFiles => ({
   "tailwind.theme.js": renderTailwind(t),
   "tokens.json": renderDtcg(t),
   "DESIGN-SYSTEM.md": renderReplica(t),
+  "diagram-design.md": renderDiagramProfile(t),
 });

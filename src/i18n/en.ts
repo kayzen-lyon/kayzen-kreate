@@ -11,7 +11,7 @@ export const dictEn: Dict = {
       },
       "/formats": {
         title: "Formats: DESIGN.md, CSS, Tailwind, DTCG · Kreate",
-        description: "What each generated file contains, with a real excerpt: Google's DESIGN.md, CSS variables, Tailwind theme, DTCG tokens and Replica context.",
+        description: "What each generated file contains, with a real excerpt: Google's DESIGN.md, CSS variables, Tailwind theme, DTCG tokens, Replica context and a diagram-design profile.",
       },
       "/methode": {
         title: "How the design system is measured · Kreate",
@@ -81,7 +81,7 @@ export const dictEn: Dict = {
         title: "The tool",
         lede: "One URL, one file. Measured in a real browser.",
         items: [
-          { label: "Generate a DESIGN.md", desc: "Paste a URL, get five files.", href: "/#generer" },
+          { label: "Generate a DESIGN.md", desc: "Paste a URL, get six files.", href: "/#generer" },
           { label: "Examples to run", desc: "Stripe, Linear, Vercel, Kayzen: one click.", href: "/#exemples" },
           { label: "Comparison", desc: "Against closed, paid generators.", href: "/comparatif" },
           { label: "Example gallery", desc: "Six measured sites, palettes and fonts.", href: "/galerie" },
@@ -90,13 +90,14 @@ export const dictEn: Dict = {
       },
       formats: {
         title: "Formats",
-        lede: "Five exports from the same measurement.",
+        lede: "Six exports from the same measurement.",
         items: [
           { label: "DESIGN.md", desc: "Google's open format.", href: "/formats#design-md" },
           { label: "CSS variables", desc: "A :root block ready to paste.", href: "/formats#css" },
           { label: "Tailwind theme", desc: "To place under theme.extend.", href: "/formats#tailwind" },
           { label: "DTCG tokens", desc: "Style Dictionary, Tokens Studio.", href: "/formats#dtcg" },
           { label: "Replica context", desc: "For prototyping with Replica.", href: "/formats#replica" },
+          { label: "diagram-design profile", desc: "Diagrams in the site's colors.", href: "/formats#diagram-design" },
         ],
       },
       resources: {
@@ -178,7 +179,7 @@ export const dictEn: Dict = {
     titleB: "in a file ready for your AI.",
     lede: "Paste a URL: the page opens in a real browser, its computed styles are read at four screen widths, and you leave with a DESIGN.md in Google's format, ready for Claude, Cursor or Copilot.",
     appointment: "Book a 30-minute call",
-    proof: ["MIT license", "No account or credits", "5 formats", "WCAG contrast"],
+    proof: ["MIT license", "No account or credits", "6 formats", "WCAG contrast"],
     replay: "Replay the animation",
     demo: {
       label: "Demo: a page is measured, then described in a DESIGN.md file",
@@ -244,7 +245,7 @@ export const dictEn: Dict = {
       dl: "Download",
       gaps: "Limits of this measurement",
       motion: "Motion", motionTokens: "Measured durations and curves", motionNone: "No duration or curve measured.", motionReview: "Motion review", motionSource: "Automatic checks based on Emil Kowalski's animation standards (MIT).", level: { warn: "Fix", info: "Note", pass: "Passed" },
-      labels: { "DESIGN.md": "DESIGN.md", "tokens.css": "CSS variables", "tailwind.theme.js": "Tailwind theme", "tokens.json": "DTCG tokens", "DESIGN-SYSTEM.md": "Replica context" },
+      labels: { "DESIGN.md": "DESIGN.md", "tokens.css": "CSS variables", "tailwind.theme.js": "Tailwind theme", "tokens.json": "DTCG tokens", "DESIGN-SYSTEM.md": "Replica context", "diagram-design.md": "diagram-design profile" },
     },
   },
 
@@ -285,7 +286,7 @@ export const dictEn: Dict = {
   },
 
   home: {
-    generator: { eyebrow: "Generate", title: "One URL, one file", lede: "The result appears here: color palette, type scale, contrast checks and the five files to copy or download." },
+    generator: { eyebrow: "Generate", title: "One URL, one file", lede: "The result appears here: color palette, type scale, contrast checks and the six files to copy or download." },
     examples: { eyebrow: "Examples", title: "Try it on a well-known site", lede: "One click starts the analysis. A site already measured in the last 7 days appears instantly.", pause: "Pause scrolling", play: "Resume scrolling" },
     steps: {
       eyebrow: "How it works",
@@ -293,7 +294,7 @@ export const dictEn: Dict = {
       items: [
         { title: "Paste the address of a public page", text: "Kreate opens it in a real browser (Chromium), the way a visitor would, and waits for loading to finish before reading anything." },
         { title: "Computed styles are read at 4 widths", text: "375, 768, 1024 and 1440 px: colours, fonts, letter spacing, radii, shadows and spacing. Every text and background pair is then checked against the WCAG thresholds." },
-        { title: "You leave with 5 files", text: "DESIGN.md in Google's format, CSS variables, a Tailwind theme, DTCG tokens and Replica context. A page measured in the last 7 days comes back instantly." },
+        { title: "You leave with 6 files", text: "DESIGN.md in Google's format, CSS variables, a Tailwind theme, DTCG tokens, Replica context and a diagram-design profile. A page measured in the last 7 days comes back instantly." },
       ],
     },
     sample: {
@@ -324,7 +325,7 @@ export const dictEn: Dict = {
     faq: { eyebrow: "FAQ", title: "Questions we get asked", more: "See all questions" },
     cta: {
       title: "Measure your website's design system",
-      text: "One address, fifteen to forty seconds, five files. No account, no card, MIT licence.",
+      text: "One address, fifteen to forty seconds, six files. No account, no card, MIT licence.",
       button: "Generate my DESIGN.md",
     },
     bento: {
@@ -351,7 +352,7 @@ export const dictEn: Dict = {
 
   formats: {
     eyebrow: "Formats",
-    title: "Five files from the same measurement",
+    title: "Six files from the same measurement",
     lede: "Each export describes the same tokens in the language of the tool that will read them. The excerpts below are shortened.",
     list: [
       { id: "design-md", name: "DESIGN.md", file: "DESIGN.md", text: "The open format published by Google: a YAML header with the tokens (colors, typography, radii, spacing, components), followed by the prose that agents read: overview, colors, typography, layout, depth, shapes, components, accessibility, do's and don'ts, known limits.", use: "At the root of your project, for Claude Code, Cursor, Copilot or Gemini." },
@@ -359,6 +360,7 @@ export const dictEn: Dict = {
       { id: "tailwind", name: "Tailwind theme", file: "tailwind.theme.js", text: "An object to place under theme.extend: colors, families, type scale with line height and letter spacing, radii, spacing, shadows.", use: "Import it into tailwind.config." },
       { id: "dtcg", name: "DTCG tokens", file: "tokens.json", text: "The W3C Design Tokens group format ($value, $type), readable by Style Dictionary, Tokens Studio and Figma plugins.", use: "A single source to generate your iOS, Android and web themes." },
       { id: "replica", name: "Replica context", file: "DESIGN-SYSTEM.md", text: "A structured summary following the Replica method (GitHub): principles, tokens, components and rules, for prototyping in the measured style.", use: "In the local-context folder of a Replica starter." },
+      { id: "diagram-design", name: "diagram-design profile", file: "diagram-design.md", text: "The brand profile expected by diagram-design, an open source skill that lets your AI agent draw diagrams (architecture, process, org chart). One light and one dark theme: the one the site does not show is computed, and colors too faint for text are corrected. The file lists every correction.", use: "In ~/.diagram-design/profiles/, keeping the downloaded file name. Then ask your agent to load that profile." },
     ],
     useLabel: "Where to put it",
     sample: "Excerpt",
@@ -372,7 +374,7 @@ export const dictEn: Dict = {
       { title: "Open the page", text: "A Chromium browser loads the page, scrolls to the bottom to trigger lazy-loaded content, then waits for fonts and images." },
       { title: "Measure", text: "The computed styles of every visible element are read: headings, text, links, buttons, fields, cards, header and footer, plus the CSS variables in :root. The page is measured again at 375, 768, 1024 and 1440 px." },
       { title: "Analyze", text: "Similar colors are grouped, each group gets a role based on its use (background, text, action, hairline), the type scale and spacing unit are inferred, and contrast ratios are calculated." },
-      { title: "Write", text: "Deterministic code produces the five files and links each component to the tokens. No language model: the same page gives the same file." },
+      { title: "Write", text: "Deterministic code produces the six files and links each component to the tokens. No language model: the same page gives the same file." },
     ],
     modes: {
       title: "Two measurement modes",
@@ -396,8 +398,8 @@ export const dictEn: Dict = {
     lede: "The same engine as the interface, with no key or account. Useful for an AI agent, a build script or continuous integration.",
     getTitle: "Get the file as text",
     getText: "Returns the DESIGN.md as text/markdown. Ideal for writing it straight into a project.",
-    postTitle: "Get the tokens and the five files",
-    postText: "Returns a JSON object: tokens (the measured values), files (the five files) and cached.",
+    postTitle: "Get the tokens and the six files",
+    postText: "Returns a JSON object: tokens (the measured values), files (the six files) and cached.",
     limitsTitle: "Limits",
     limits: [
       "6 analyses per minute per IP address.",
@@ -422,7 +424,7 @@ export const dictEn: Dict = {
       ["Source code", "Closed", "MIT: read it, modify it, host it"],
       ["Account", "Sign-up required", "None"],
       ["Format", "Tool-specific Markdown", "Google's DESIGN.md (YAML + prose)"],
-      ["Exports", "Depends on the plan", "DESIGN.md, CSS, Tailwind, DTCG, Replica"],
+      ["Exports", "Depends on the plan", "DESIGN.md, CSS, Tailwind, DTCG, Replica, diagram-design"],
       ["Accessibility", "Varies", "WCAG contrast calculated in the file"],
       ["Writing", "Language model", "Deterministic and reproducible"],
       ["API", "Depends on the plan", "Open, no key"],

@@ -7,6 +7,7 @@
  */
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Bookmark, BookmarkCheck, Check, ClipboardPaste, Copy, Download, Image, Link2, Loader2 } from "lucide-react";
+import { diagramSlug } from "@/engine/diagram-profile";
 import type { ExtractResult, GeneratedFiles } from "@/engine/types";
 import { extractLocally } from "@/lib/local-extract";
 import { downloadPalette, readHistory, saveToHistory, toSnapshot } from "@/lib/snapshot";
@@ -27,7 +28,8 @@ const download = (name: string, content: string) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 
-const fileName = (host: string, file: keyof GeneratedFiles) => (file === "DESIGN.md" ? `DESIGN-${host}.md` : file);
+/** Le profil diagram-design doit porter le nom écrit dans son en-tête. */
+const fileName = (host: string, file: keyof GeneratedFiles) => (file === "DESIGN.md" ? `DESIGN-${host}.md` : file === "diagram-design.md" ? `${diagramSlug(host)}.md` : file);
 
 /** Messages d'erreur du serveur et du mode local, dans la langue de la page. */
 const describe = (g: Dict["gen"], status: number, raw?: string) => {

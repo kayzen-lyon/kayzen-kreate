@@ -2,6 +2,11 @@
 
 Les dates sont celles de la mise en ligne sur https://kreate.kayzen-lyon.com.
 
+## Non publié — profil diagram-design
+
+- Sixième fichier exporté : `diagram-design.md`, le profil de marque de la compétence diagram-design, avec un thème clair et un thème sombre. Les couleurs trop faibles sont corrigées à 4,5:1 et chaque correction est écrite dans le fichier.
+- Les fichiers des analyses en cache sont réécrits depuis les jetons : le nouvel export y figure sans nouvelle mesure.
+
 ## Non publié — mouvement (moteur 0.2)
 
 - Mesure du mouvement : transitions (propriété, durée, courbe, délai, type d'élément), animations CSS et leurs `@keyframes`, animations lancées par script (Web Animations API), dégradés, règles `:hover` / `:active` / `:focus-visible`, présence de `prefers-reduced-motion`, `scroll-behavior`.

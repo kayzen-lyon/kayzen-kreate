@@ -109,6 +109,19 @@ components:
 | Token | Value |
 |---|---|
 | primary | #B7481F |`,
+  "diagram-design": `<!-- diagram-design-profile
+name: example.com
+slug: example-com
+-->
+# Style Guide
+
+### Semantic roles
+
+| Role | Purpose | Default (light) | Default (dark) |
+|---|---|---|---|
+| \`paper\` | Page background | \`#f3f4f6\` | \`#0d1621\` |
+| \`ink\` | Primary text | \`#0d1621\` | \`#f3f4f6\` |
+| \`accent\` | Focal | \`#b7481f\` | \`#c36543\` |`,
 };
 
 export const Formats = () => {

@@ -156,6 +156,7 @@ export type GeneratedFiles = {
   "tailwind.theme.js": string;
   "tokens.json": string;
   "DESIGN-SYSTEM.md": string;
+  "diagram-design.md": string;
 };
 
 export type ExtractResult = { tokens: DesignTokens; files: GeneratedFiles; cached: boolean };

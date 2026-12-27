@@ -13,8 +13,8 @@ const fr = {
           "Collez l'adresse d'un site : l'outil mesure son design system dans un vrai navigateur et écrit un DESIGN.md (format Google), du CSS et un thème Tailwind.",
       },
       "/formats": {
-        title: "5 formats : DESIGN.md, CSS, Tailwind, DTCG, Replica · Kreate",
-        description: "Ce que contient chaque fichier généré, avec un extrait réel : DESIGN.md de Google, variables CSS, thème Tailwind, jetons DTCG et contexte Replica.",
+        title: "6 formats : DESIGN.md, CSS, Tailwind, DTCG, schémas · Kreate",
+        description: "Ce que contient chaque fichier généré, avec un extrait réel : DESIGN.md de Google, variables CSS, thème Tailwind, jetons DTCG, contexte Replica et profil diagram-design.",
       },
       "/methode": {
         title: "Méthode de mesure : comment le design system est lu · Kreate",
@@ -84,7 +84,7 @@ const fr = {
         title: "L'outil",
         lede: "Une adresse, un fichier. Mesuré dans un vrai navigateur.",
         items: [
-          { label: "Générer un DESIGN.md", desc: "Collez une URL, obtenez cinq fichiers.", href: "/#generer" },
+          { label: "Générer un DESIGN.md", desc: "Collez une URL, obtenez six fichiers.", href: "/#generer" },
           { label: "Exemples à lancer", desc: "Stripe, Linear, Vercel, Kayzen : un clic.", href: "/#exemples" },
           { label: "Comparatif", desc: "Face aux générateurs fermés et payants.", href: "/comparatif" },
           { label: "Galerie d'exemples", desc: "Six sites mesurés, palettes et polices.", href: "/galerie" },
@@ -93,13 +93,14 @@ const fr = {
       },
       formats: {
         title: "Formats",
-        lede: "Cinq exports depuis la même mesure.",
+        lede: "Six exports depuis la même mesure.",
         items: [
           { label: "DESIGN.md", desc: "Le format ouvert de Google.", href: "/formats#design-md" },
           { label: "Variables CSS", desc: "Un bloc :root prêt à coller.", href: "/formats#css" },
           { label: "Thème Tailwind", desc: "À placer sous theme.extend.", href: "/formats#tailwind" },
           { label: "Jetons DTCG", desc: "Style Dictionary, Tokens Studio.", href: "/formats#dtcg" },
           { label: "Contexte Replica", desc: "Pour prototyper avec Replica.", href: "/formats#replica" },
+          { label: "Profil diagram-design", desc: "Des schémas aux couleurs du site.", href: "/formats#diagram-design" },
         ],
       },
       resources: {
@@ -181,7 +182,7 @@ const fr = {
     titleB: "dans un fichier prêt pour votre IA.",
     lede: "Collez une adresse : la page s'ouvre dans un vrai navigateur, ses styles calculés sont lus à quatre largeurs d'écran, et vous repartez avec un DESIGN.md au format Google, prêt pour Claude, Cursor ou Copilot.",
     appointment: "Réserver un échange de 30 min",
-    proof: ["Licence MIT", "Sans compte ni crédits", "5 formats", "Contrastes WCAG"],
+    proof: ["Licence MIT", "Sans compte ni crédits", "6 formats", "Contrastes WCAG"],
     replay: "Rejouer l'animation",
     demo: {
       label: "Démonstration : une page est mesurée puis décrite dans un fichier DESIGN.md",
@@ -247,7 +248,7 @@ const fr = {
       dl: "Télécharger",
       gaps: "Limites de cette mesure",
       motion: "Mouvement", motionTokens: "Durées et courbes mesurées", motionNone: "Aucune durée ni courbe mesurée.", motionReview: "Revue du mouvement", motionSource: "Contrôles automatiques d'après les standards d'animation d'Emil Kowalski (MIT).", level: { warn: "À corriger", info: "À savoir", pass: "Réussi" },
-      labels: { "DESIGN.md": "DESIGN.md", "tokens.css": "Variables CSS", "tailwind.theme.js": "Thème Tailwind", "tokens.json": "Jetons DTCG", "DESIGN-SYSTEM.md": "Contexte Replica" },
+      labels: { "DESIGN.md": "DESIGN.md", "tokens.css": "Variables CSS", "tailwind.theme.js": "Thème Tailwind", "tokens.json": "Jetons DTCG", "DESIGN-SYSTEM.md": "Contexte Replica", "diagram-design.md": "Profil diagram-design" },
     },
   },
 
@@ -288,7 +289,7 @@ const fr = {
   },
 
   home: {
-    generator: { eyebrow: "Générer", title: "Une adresse, un fichier", lede: "Le résultat s'affiche ici : nuancier, échelle typographique, contrastes et les cinq fichiers à copier ou télécharger." },
+    generator: { eyebrow: "Générer", title: "Une adresse, un fichier", lede: "Le résultat s'affiche ici : nuancier, échelle typographique, contrastes et les six fichiers à copier ou télécharger." },
     examples: { eyebrow: "Exemples", title: "Essayez sur un site connu", lede: "Un clic lance l'analyse. Un site déjà mesuré dans les 7 derniers jours s'affiche aussitôt.", pause: "Mettre en pause le défilement", play: "Reprendre le défilement" },
     steps: {
       eyebrow: "Comment ça marche",
@@ -296,7 +297,7 @@ const fr = {
       items: [
         { title: "Collez l'adresse d'une page publique", text: "Kreate l'ouvre dans un vrai navigateur (Chromium), comme le ferait un visiteur, et attend la fin des chargements avant de lire quoi que ce soit." },
         { title: "Les styles calculés sont lus à 4 largeurs", text: "375, 768, 1024 et 1440 px : couleurs, polices, interlettrage, rayons, ombres et espacements. Chaque paire texte-fond est ensuite vérifiée selon les seuils WCAG." },
-        { title: "Vous repartez avec 5 fichiers", text: "DESIGN.md au format Google, variables CSS, thème Tailwind, jetons DTCG et contexte Replica. Une page déjà mesurée dans les 7 derniers jours revient aussitôt." },
+        { title: "Vous repartez avec 6 fichiers", text: "DESIGN.md au format Google, variables CSS, thème Tailwind, jetons DTCG, contexte Replica et profil diagram-design. Une page déjà mesurée dans les 7 derniers jours revient aussitôt." },
       ],
     },
     sample: {
@@ -327,7 +328,7 @@ const fr = {
     faq: { eyebrow: "FAQ", title: "Les questions qu'on nous pose", more: "Voir toutes les questions" },
     cta: {
       title: "Mesurez le design system de votre site",
-      text: "Une adresse, quinze à quarante secondes, cinq fichiers. Sans compte, sans carte, sous licence MIT.",
+      text: "Une adresse, quinze à quarante secondes, six fichiers. Sans compte, sans carte, sous licence MIT.",
       button: "Générer mon DESIGN.md",
     },
     bento: {
@@ -354,7 +355,7 @@ const fr = {
 
   formats: {
     eyebrow: "Formats",
-    title: "Cinq fichiers depuis la même mesure",
+    title: "Six fichiers depuis la même mesure",
     lede: "Chaque export décrit les mêmes jetons dans la langue de l'outil qui va les lire. Les extraits ci-dessous sont abrégés.",
     list: [
       { id: "design-md", name: "DESIGN.md", file: "DESIGN.md", text: "Le format ouvert publié par Google : un en-tête YAML avec les jetons (couleurs, typographie, rayons, espacements, composants), puis la prose que lisent les agents : aperçu, couleurs, typographie, mise en page, profondeur, formes, composants, accessibilité, à faire et à éviter, limites connues.", use: "À la racine de votre projet, pour Claude Code, Cursor, Copilot ou Gemini." },
@@ -362,6 +363,7 @@ const fr = {
       { id: "tailwind", name: "Thème Tailwind", file: "tailwind.theme.js", text: "Un objet à placer sous theme.extend : couleurs, familles, échelle typographique avec hauteur de ligne et interlettrage, rayons, espacements, ombres.", use: "Importez-le dans tailwind.config." },
       { id: "dtcg", name: "Jetons DTCG", file: "tokens.json", text: "Le format du groupe W3C Design Tokens ($value, $type), lisible par Style Dictionary, Tokens Studio et les extensions Figma.", use: "Source unique pour générer vos thèmes iOS, Android et web." },
       { id: "replica", name: "Contexte Replica", file: "DESIGN-SYSTEM.md", text: "Un résumé structuré selon la méthode de Replica (GitHub) : principes, jetons, composants et règles, pour prototyper avec le style mesuré.", use: "Dans le dossier local-context d'un starter Replica." },
+      { id: "diagram-design", name: "Profil diagram-design", file: "diagram-design.md", text: "Le profil de marque attendu par diagram-design, une compétence libre qui fait dessiner des schémas à votre agent IA (architecture, processus, organigramme). Un thème clair et un thème sombre : celui que le site n'affiche pas est calculé, et les couleurs trop pâles pour du texte sont corrigées. Le fichier liste chaque correction.", use: "Dans ~/.diagram-design/profiles/, sans changer le nom du fichier téléchargé. Demandez ensuite à votre agent de charger ce profil." },
     ],
     useLabel: "Où le mettre",
     sample: "Extrait",
@@ -375,7 +377,7 @@ const fr = {
       { title: "Ouvrir la page", text: "Un navigateur Chromium charge la page, la fait défiler jusqu'en bas pour réveiller le contenu différé, puis attend les polices et les images." },
       { title: "Mesurer", text: "Les styles calculés de chaque élément visible sont lus : titres, textes, liens, boutons, champs, cartes, en-tête et pied de page, plus les variables CSS de :root. La page est remesurée à 375, 768, 1024 et 1440 px." },
       { title: "Analyser", text: "Les couleurs proches sont regroupées, chaque groupe reçoit un rôle selon son usage (fond, texte, action, filet), l'échelle typographique et l'unité d'espacement sont déduites, les contrastes sont calculés." },
-      { title: "Écrire", text: "Un code déterministe produit les cinq fichiers et relie chaque composant aux jetons. Pas de modèle de langage : la même page donne le même fichier." },
+      { title: "Écrire", text: "Un code déterministe produit les six fichiers et relie chaque composant aux jetons. Pas de modèle de langage : la même page donne le même fichier." },
     ],
     modes: {
       title: "Deux modes de mesure",
@@ -399,8 +401,8 @@ const fr = {
     lede: "Le même moteur que l'interface, sans clé ni compte. Pratique pour un agent IA, un script de build ou une intégration continue.",
     getTitle: "Récupérer le fichier en texte",
     getText: "Renvoie le DESIGN.md en text/markdown. Idéal pour l'écrire directement dans un projet.",
-    postTitle: "Récupérer les jetons et les cinq fichiers",
-    postText: "Renvoie un objet JSON : tokens (les valeurs mesurées), files (les cinq fichiers) et cached.",
+    postTitle: "Récupérer les jetons et les six fichiers",
+    postText: "Renvoie un objet JSON : tokens (les valeurs mesurées), files (les six fichiers) et cached.",
     limitsTitle: "Limites",
     limits: [
       "6 analyses par minute et par adresse IP.",
@@ -425,7 +427,7 @@ const fr = {
       ["Code source", "Fermé", "MIT : lisez-le, modifiez-le, hébergez-le"],
       ["Compte", "Inscription requise", "Aucun"],
       ["Format", "Markdown propre à l'outil", "DESIGN.md de Google (YAML + prose)"],
-      ["Exports", "Selon l'offre", "DESIGN.md, CSS, Tailwind, DTCG, Replica"],
+      ["Exports", "Selon l'offre", "DESIGN.md, CSS, Tailwind, DTCG, Replica, diagram-design"],
       ["Accessibilité", "Variable", "Contrastes WCAG calculés dans le fichier"],
       ["Rédaction", "Modèle de langage", "Déterministe et reproductible"],
       ["API", "Selon l'offre", "Ouverte, sans clé"],

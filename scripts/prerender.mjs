@@ -52,10 +52,10 @@ await writeFile(
   join(dist, "llms.txt"),
   `# Kayzen DESIGN.md
 
-> Free, open source (MIT) generator that measures a public website's design system in a real browser and writes a DESIGN.md file (Google format), CSS variables, a Tailwind theme, DTCG tokens and a Replica context.
+> Free, open source (MIT) generator that measures a public website's design system in a real browser and writes a DESIGN.md file (Google format), CSS variables, a Tailwind theme, DTCG tokens, a Replica context and a diagram-design profile.
 
 ## Use it
-- [Generator](${site}/): paste a URL, get five files.
+- [Generator](${site}/): paste a URL, get six files.
 - [API](${site}/en/api): GET ${site}/api/design.md?url=https://www.example.com returns DESIGN.md as text/markdown; POST ${site}/api/extract returns JSON.
 
 ## Docs

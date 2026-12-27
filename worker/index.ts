@@ -104,8 +104,9 @@ const capture = async (env: Env, url: string): Promise<RawCapture> => {
 };
 
 const extract = async (env: Env, url: string, ip: string): Promise<Response> => {
-  const cached = await env.CACHE.get(cacheKey(url), "json");
-  if (cached) return json({ ...(cached as object), cached: true });
+  const cached = await env.CACHE.get<Pick<ExtractResult, "tokens">>(cacheKey(url), "json");
+  // Fichiers réécrits depuis les jetons : un nouvel export vaut aussi pour les analyses déjà en cache.
+  if (cached) return json({ tokens: cached.tokens, files: renderAll(cached.tokens), cached: true });
 
   if (env.RATE_LIMITER) {
     const { success } = await env.RATE_LIMITER.limit({ key: ip });
