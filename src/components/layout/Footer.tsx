@@ -61,6 +61,22 @@ export const Footer = () => {
 
   return (
     <footer className="bg-navy-deep text-white">
+      {/* Avis demandé à tous, sans contrepartie : la gratuité ne dépend jamais d'un avis (règles de Google). */}
+      <div className="border-b border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+          <p className="max-w-3xl text-sm leading-relaxed text-white/80">
+            <strong className="font-semibold text-white">{({"fr": "Kreate est gratuit, sans compte ni crédits.", "en": "Kreate is free, with no account and no credits.", "de": "Kreate ist kostenlos, ohne Konto und ohne Credits.", "es": "Kreate es gratuito, sin cuenta ni créditos."} as Record<string, string>)[locale.code]}</strong> {({"fr": "Ce site vous a été utile ? Votre avis Google, positif ou non, aide d'autres personnes à nous découvrir.", "en": "Was this site useful to you? Your Google review, good or bad, helps other people discover us.", "de": "War diese Website hilfreich? Ihre Google-Bewertung, ob gut oder schlecht, hilft anderen, uns zu entdecken.", "es": "¿Le ha sido útil este sitio? Su reseña en Google, buena o mala, ayuda a otras personas a descubrirnos."} as Record<string, string>)[locale.code]}
+          </p>
+          <div className="flex shrink-0 flex-wrap gap-x-6">
+            <a href="https://www.kayzen-lyon.com/avis-google" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-bright underline underline-offset-4 transition-colors hover:text-white">
+              {({"fr": "Laisser un avis Google", "en": "Leave a Google review", "de": "Google-Bewertung abgeben", "es": "Dejar una reseña en Google"} as Record<string, string>)[locale.code]} <span className="sr-only">{({"fr": "(nouvel onglet)", "en": "(new tab)", "de": "(neuer Tab)", "es": "(nueva pestaña)"} as Record<string, string>)[locale.code]}</span>
+            </a>
+            <a href="https://www.kayzen-lyon.com/produits" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-bright underline underline-offset-4 transition-colors hover:text-white">
+              {({"fr": "Tous les outils KAYZEN", "en": "All KAYZEN tools", "de": "Alle KAYZEN-Tools", "es": "Todas las herramientas KAYZEN"} as Record<string, string>)[locale.code]} <span className="sr-only">{({"fr": "(nouvel onglet)", "en": "(new tab)", "de": "(neuer Tab)", "es": "(nueva pestaña)"} as Record<string, string>)[locale.code]}</span>
+            </a>
+          </div>
+        </div>
+      </div>
       {/* Ouverture : le contact et l'action principale, sur une seule bande. */}
       <div className="border-b border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-8 lg:flex-row lg:items-center lg:justify-between">
