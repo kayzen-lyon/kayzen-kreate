@@ -74,6 +74,8 @@ const capture = async (env: Env, url: string): Promise<RawCapture> => {
     pages.push(page);
     await page.setUserAgent(`${ua} ${USER_AGENT_SUFFIX}`);
     await page.setViewport({ width: 1440, height: 900 });
+    // Un service worker installé par la première page répondrait aux suivantes, hors du contrôle ci-dessous.
+    await page.setBypassServiceWorker(true);
     // Revalide chaque navigation (redirections HTTP ou JavaScript comprises) :
     // sans cela, un site public pourrait renvoyer le navigateur vers une adresse interne.
     await page.setRequestInterception(true);
