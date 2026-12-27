@@ -147,6 +147,8 @@ describe("profil diagram-design", () => {
     expect(md).toContain("| `title` | Instrument Serif |");
     expect(md).toContain("| `node-name` | Inter |");
     expect(md).toContain("family=Inter:wght@400;500;600;700");
+    expect(md).toContain("use the families in the Typography table for every role");
+    expect(md).not.toContain("retain Instrument Serif");
   });
   it("ne laisse pas un nom de police ou de domaine casser le fichier", () => {
     const md = renderDiagramProfile({ ...tokens, source: { ...tokens.source, url: "https://xn--caf-dma.fr/" }, fonts: { display: "A`\n| x | --> <b>", body: null, loaded: [] } });
