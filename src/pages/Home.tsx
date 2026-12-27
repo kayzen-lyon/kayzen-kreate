@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Pause, Play, Trash2 } from "lucide-react";
 import { EXAMPLES, GeneratorForm, GeneratorResult, useGenerator, type Gen } from "@/components/Generator";
+import { BrandDiagram } from "@/components/BrandDiagram";
 import { HeroDemo } from "@/components/HeroDemo";
 import { SamplePreview } from "@/components/SamplePreview";
 import { Swatch } from "@/components/Snapshot";
@@ -137,6 +138,42 @@ const Bento = () => {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+};
+
+/** Ce que permet le profil diagram-design, montré dans ses deux thèmes. */
+const Diagrams = () => {
+  const { t } = useI18n();
+  const d = t.home.diagram;
+  const href = useHref();
+  return (
+    <section id="schemas" className="kz-surface-ink py-[var(--section-y)] scroll-mt-[calc(var(--topbanner-h)+var(--header-h))]" aria-labelledby="diag-title">
+      <div className="kz-container grid gap-12 xl:grid-cols-12">
+        <div className="grid content-start gap-6 xl:col-span-5">
+          <KzSectionHead id="diag-title" eyebrow={d.eyebrow} title={d.title} lede={d.lede} />
+          <p className="text-sm text-kz-muted">{d.note}</p>
+          <div className="flex flex-wrap gap-x-8 gap-y-4">
+            <a href={href("/formats#diagram-design")} className="kz-link">
+              {d.more}
+              <span className="kz-link-arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+            <a href="https://github.com/cathrynlavery/diagram-design" className="kz-link" target="_blank" rel="noopener noreferrer">
+              {d.tool}
+              <span className="sr-only">{t.common.newTab}</span>
+              <span className="kz-link-arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </div>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 xl:col-span-7">
+          <BrandDiagram skin="light" />
+          <BrandDiagram skin="dark" />
+        </div>
       </div>
     </section>
   );
@@ -304,6 +341,7 @@ export const Home = () => {
       <SamplePreview />
       <Examples gen={gen} />
       <Bento />
+      <Diagrams />
       <Audience />
       <HomeFaq />
       <Next />

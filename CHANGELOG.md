@@ -7,6 +7,7 @@ Les dates sont celles de la mise en ligne sur https://kreate.kayzen-lyon.com.
 - Jusqu'à 4 pages mesurées par analyse : l'adresse donnée et 3 autres pages du site, choisies dans ses liens.
 - Composants plus nombreux (boutons par taille et par rang, bouton icône, étiquettes, cartes, champs, liens d'en-tête et de pied de page), avec leurs états survol, appui et focus lus dans les règles CSS.
 - Nouvelles sections : points clés, thème opposé déduit (indiqué comme calculé), principes typographiques, usage des espacements et des rayons, repli par largeur, cibles tactiles, ordre d'empilement, ton des textes, guide pour agents.
+- Accueil : section « Des schémas aux couleurs de votre site », avec un schéma dessiné dans les deux thèmes du profil de kayzen-lyon.com. FAQ : comment utiliser ce profil.
 - Corrections : couleur des liens prise dans le contenu, fond réel des sites qui peignent un cadre pleine page, boutons principaux noirs ou blancs, couleurs `lch()` et `lab()`, bandeaux de cookies écartés.
 - Front matter conforme au vérificateur `@google/design.md` : la référence d'ombre invalide disparaît, le mouvement suit la forme officielle. Les durées et les courbes brutes passent dans `durations` et `easings`.
 - Version du moteur passée à 0.3 : les résultats gardés en cache sont recalculés.
