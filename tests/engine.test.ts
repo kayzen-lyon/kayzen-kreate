@@ -110,6 +110,19 @@ describe("rendu", () => {
     expect(md).toContain("## Colors");
     expect(md).toContain("## Do's and Don'ts");
   });
+  it("dessine les jetons et les composants mesurés", () => {
+    const md = files["DESIGN.md"];
+    const diagram = md.match(/## Diagram[\s\S]*?```mermaid\n([\s\S]*?)\n```/)![1]!;
+    expect(diagram).toContain('color_primary["primary<br/>#B7481F"]');
+    expect(diagram).toContain("color_primary --> ui_button_primary");
+    expect(diagram).toContain("style ui_button_primary fill:#B7481F,color:#FFFFFF");
+  });
+  it("ne laisse pas un nom de police casser le schéma", () => {
+    const t = analyze(capture);
+    for (const f of Object.values(t.typography)) f.fontFamily = 'X"]\n```\n<script>';
+    const diagram = renderAll(t)["DESIGN.md"].match(/```mermaid\n([\s\S]*?)\n```/)![1]!;
+    expect(diagram).toMatch(/\["[\w-]+<br\/>Xscript \d+px"\]/);
+  });
   it("produit des exports valides", () => {
     expect(files["tokens.css"]).toContain("--color-primary: #B7481F;");
     expect(() => JSON.parse(files["tokens.json"])).not.toThrow();

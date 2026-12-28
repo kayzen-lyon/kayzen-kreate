@@ -6,7 +6,7 @@
  * Replica).
  */
 import { renderDiagramProfile } from "./diagram-profile";
-import { colorName, contrast, hexToRgba, hsl } from "./color";
+import { BLACK, colorName, contrast, hexToRgba, hsl, WHITE } from "./color";
 import { bezierOf } from "./motion";
 import type { DesignTokens, GeneratedFiles, NodeStates } from "./types";
 
@@ -463,6 +463,75 @@ const dosDonts = (t: DesignTokens) => {
 
 const a11ySection = (t: DesignTokens) => (t.contrast.length ? contrastTable(t.contrast) : "Not enough colours to compute contrast.");
 
+/* ---------- Schéma Mermaid ---------- */
+
+/** Composants dessinés, par ordre d'intérêt ; au-delà de cinq, le schéma devient illisible. */
+const DIAGRAM_COMPONENTS = ["button-primary", "button-secondary", "card", "input", "navigation", "footer", "badge"];
+
+/** Quels jetons alimentent quels composants, chaque bloc étant peint avec ses couleurs mesurées. */
+const diagramSection = (t: DesignTokens) => {
+  const names = DIAGRAM_COMPONENTS.filter((n) => t.components[n]).slice(0, 5);
+  if (!names.length) return "No component could be identified, so there is nothing to draw.";
+  const tokenOf = (value: string | undefined, group: string) => value?.match(new RegExp(`^\\{${group}\\.([\\w-]+)\\}$`))?.[1];
+  const hex = (value: string | undefined, fallback: string) => {
+    const v = t.colors[tokenOf(value, "colors") ?? ""] ?? value ?? "";
+    return /^#[0-9a-f]{6}$/i.test(v) ? v : fallback;
+  };
+  const id = (prefix: string, k: string) => `${prefix}_${k.replace(/\W/g, "_")}`;
+  const canvas = hex("{colors.canvas}", "#FFFFFF");
+  const ink = hex("{colors.ink}", "#111111");
+  const line = hex("{colors.body}", ink);
+  const colors = new Set<string>();
+  const types = new Set<string>();
+  const nodes: string[] = [];
+  const links: string[] = [];
+  const styles: string[] = [];
+  const paint = (node: string, fill: string, text: string) => styles.push(`  style ${node} fill:${fill},color:${text},stroke:${line}`);
+  for (const name of names) {
+    const c = t.components[name]!;
+    const node = id("ui", name);
+    nodes.push(`    ${node}["${name}"]`);
+    paint(node, hex(c.backgroundColor, canvas), hex(c.textColor, ink));
+    const color = tokenOf(c.backgroundColor, "colors") ?? tokenOf(c.textColor, "colors");
+    if (color && t.colors[color]) {
+      colors.add(color);
+      links.push(`  ${id("color", color)} --> ${node}`);
+    }
+    const type = tokenOf(c.typography, "typography");
+    if (type && t.typography[type]) {
+      types.add(type);
+      links.push(`  ${id("type", type)} -.-> ${node}`);
+    }
+  }
+  const colorNodes = [...colors].map((k) => {
+    const fill = hex(`{colors.${k}}`, canvas);
+    const bg = hexToRgba(fill);
+    paint(id("color", k), fill, contrast(WHITE, bg) >= contrast(BLACK, bg) ? "#FFFFFF" : "#000000");
+    return `    ${id("color", k)}["${k}<br/>${fill}"]`;
+  });
+  const typeNodes = [...types].map((k) => {
+    const f = t.typography[k]!;
+    paint(id("type", k), canvas, ink);
+    // Le nom de police vient du site analysé : rien qui puisse fermer le libellé ou le bloc.
+    return `    ${id("type", k)}["${k}<br/>${`${f.fontFamily} ${f.fontSize}`.replace(/[^\p{L}\p{N} .,_-]/gu, "")}"]`;
+  });
+  const group = (key: string, title: string, items: string[]) => (items.length ? [`  subgraph ${key}["${title}"]`, ...items, "  end", `  style ${key} fill:transparent,stroke:${line}`] : []);
+  return [
+    "How the measured tokens feed the main components. Each block is painted with its measured colours. Solid arrow: colour (the background, or the text when there is no background token). Dashed arrow: typography.",
+    "",
+    "```mermaid",
+    "flowchart LR",
+    ...group("colors", "Colors", colorNodes),
+    ...group("typography", "Typography", typeNodes),
+    ...group("components", "Components", nodes),
+    ...links,
+    ...styles,
+    "```",
+    "",
+    "The drawing appears on GitHub, GitLab and in any editor that supports Mermaid; elsewhere, paste the block into mermaid.live.",
+  ].join("\n");
+};
+
 /* ---------- DESIGN.md ---------- */
 
 /** Propriétés de composant admises par le format ; le reste (bordure, ombre, états) vit dans la section Components. */
@@ -522,6 +591,10 @@ ${yaml(front)}
 ## Overview
 
 ${overview(t)}
+
+## Diagram
+
+${diagramSection(t)}
 
 ## Colors
 

@@ -20,7 +20,7 @@ En ligne : https://kreate.kayzen-lyon.com
 
 | Fichier | Contenu |
 |---|---|
-| `DESIGN.md` | Front matter YAML (couleurs, typographie, arrondis, espacements, composants et leurs états, mouvement) et sections Overview, Colors (avec un thème opposé déduit), Typography, Layout, Elevation & Depth, Shapes, Motion, Voice & Content Strategy, Components, Accessibility, Do's and Don'ts, Agent Prompt Guide, Known gaps |
+| `DESIGN.md` | Front matter YAML (couleurs, typographie, arrondis, espacements, composants et leurs états, mouvement) et sections Overview, Diagram (schéma Mermaid des jetons et des composants), Colors (avec un thème opposé déduit), Typography, Layout, Elevation & Depth, Shapes, Motion, Voice & Content Strategy, Components, Accessibility, Do's and Don'ts, Agent Prompt Guide, Known gaps |
 | `tokens.css` | Variables CSS |
 | `tailwind.theme.js` | Thème Tailwind |
 | `tokens.json` | Jetons au format DTCG |
