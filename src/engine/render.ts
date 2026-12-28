@@ -6,7 +6,8 @@
  * Replica).
  */
 import { renderDiagramProfile } from "./diagram-profile";
-import { BLACK, colorName, contrast, hexToRgba, hsl, WHITE } from "./color";
+import { colorName, contrast, hexToRgba, hsl } from "./color";
+import { tokenGraph, type GraphNode } from "./graph";
 import { bezierOf } from "./motion";
 import type { DesignTokens, GeneratedFiles, NodeStates } from "./types";
 
@@ -465,67 +466,22 @@ const a11ySection = (t: DesignTokens) => (t.contrast.length ? contrastTable(t.co
 
 /* ---------- Schéma Mermaid ---------- */
 
-/** Composants dessinés, par ordre d'intérêt ; au-delà de cinq, le schéma devient illisible. */
-const DIAGRAM_COMPONENTS = ["button-primary", "button-secondary", "card", "input", "navigation", "footer", "badge"];
-
-/** Quels jetons alimentent quels composants, chaque bloc étant peint avec ses couleurs mesurées. */
 const diagramSection = (t: DesignTokens) => {
-  const names = DIAGRAM_COMPONENTS.filter((n) => t.components[n]).slice(0, 5);
-  if (!names.length) return "No component could be identified, so there is nothing to draw.";
-  const tokenOf = (value: string | undefined, group: string) => value?.match(new RegExp(`^\\{${group}\\.([\\w-]+)\\}$`))?.[1];
-  const hex = (value: string | undefined, fallback: string) => {
-    const v = t.colors[tokenOf(value, "colors") ?? ""] ?? value ?? "";
-    return /^#[0-9a-f]{6}$/i.test(v) ? v : fallback;
-  };
-  const id = (prefix: string, k: string) => `${prefix}_${k.replace(/\W/g, "_")}`;
-  const canvas = hex("{colors.canvas}", "#FFFFFF");
-  const ink = hex("{colors.ink}", "#111111");
-  const line = hex("{colors.body}", ink);
-  const colors = new Set<string>();
-  const types = new Set<string>();
-  const nodes: string[] = [];
-  const links: string[] = [];
-  const styles: string[] = [];
-  const paint = (node: string, fill: string, text: string) => styles.push(`  style ${node} fill:${fill},color:${text},stroke:${line}`);
-  for (const name of names) {
-    const c = t.components[name]!;
-    const node = id("ui", name);
-    nodes.push(`    ${node}["${name}"]`);
-    paint(node, hex(c.backgroundColor, canvas), hex(c.textColor, ink));
-    const color = tokenOf(c.backgroundColor, "colors") ?? tokenOf(c.textColor, "colors");
-    if (color && t.colors[color]) {
-      colors.add(color);
-      links.push(`  ${id("color", color)} --> ${node}`);
-    }
-    const type = tokenOf(c.typography, "typography");
-    if (type && t.typography[type]) {
-      types.add(type);
-      links.push(`  ${id("type", type)} -.-> ${node}`);
-    }
-  }
-  const colorNodes = [...colors].map((k) => {
-    const fill = hex(`{colors.${k}}`, canvas);
-    const bg = hexToRgba(fill);
-    paint(id("color", k), fill, contrast(WHITE, bg) >= contrast(BLACK, bg) ? "#FFFFFF" : "#000000");
-    return `    ${id("color", k)}["${k}<br/>${fill}"]`;
-  });
-  const typeNodes = [...types].map((k) => {
-    const f = t.typography[k]!;
-    paint(id("type", k), canvas, ink);
-    // Le nom de police vient du site analysé : rien qui puisse fermer le libellé ou le bloc.
-    return `    ${id("type", k)}["${k}<br/>${`${f.fontFamily} ${f.fontSize}`.replace(/[^\p{L}\p{N} .,_-]/gu, "")}"]`;
-  });
-  const group = (key: string, title: string, items: string[]) => (items.length ? [`  subgraph ${key}["${title}"]`, ...items, "  end", `  style ${key} fill:transparent,stroke:${line}`] : []);
+  const g = tokenGraph(t);
+  if (!g.components.length) return "No component could be identified, so there is nothing to draw.";
+  // Le nom de police vient du site analysé : rien qui puisse fermer le libellé ou le bloc.
+  const label = (n: GraphNode) => [n.name, ...(n.detail ? [n.detail.join(" ").replace(/[^\p{L}\p{N} .,_#-]/gu, "")] : [])].join("<br/>");
+  const group = (key: string, title: string, nodes: GraphNode[]) => (nodes.length ? [`  subgraph ${key}["${title}"]`, ...nodes.map((n) => `    ${n.id}["${label(n)}"]`), "  end", `  style ${key} fill:transparent,stroke:${g.line}`] : []);
   return [
     "How the measured tokens feed the main components. Each block is painted with its measured colours. Solid arrow: colour (the background, or the text when there is no background token). Dashed arrow: typography.",
     "",
     "```mermaid",
     "flowchart LR",
-    ...group("colors", "Colors", colorNodes),
-    ...group("typography", "Typography", typeNodes),
-    ...group("components", "Components", nodes),
-    ...links,
-    ...styles,
+    ...group("colors", "Colors", g.colors),
+    ...group("typography", "Typography", g.types),
+    ...group("components", "Components", g.components),
+    ...g.links.map((l) => `  ${l.from} ${l.kind === "color" ? "-->" : "-.->"} ${l.to}`),
+    ...[...g.components, ...g.colors, ...g.types].map((n) => `  style ${n.id} fill:${n.fill},color:${n.text},stroke:${g.line}`),
     "```",
     "",
     "The drawing appears on GitHub, GitLab and in any editor that supports Mermaid; elsewhere, paste the block into mermaid.live.",

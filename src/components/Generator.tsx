@@ -14,6 +14,7 @@ import { downloadPalette, readHistory, saveToHistory, toSnapshot } from "@/lib/s
 import { useT } from "@/i18n";
 import type { Dict } from "@/i18n/fr";
 import { KzButton, KzEyebrow } from "./kz";
+import { TokenDiagram } from "./TokenDiagram";
 
 type State = { status: "idle" } | { status: "loading"; url: string; local?: boolean } | { status: "error"; message: string } | { status: "done"; result: ExtractResult; url: string };
 
@@ -358,6 +359,8 @@ const Result = ({ result }: { result: ExtractResult }) => {
           {hex ? r.copiedHex(hex) : ""}
         </p>
       </div>
+
+      <TokenDiagram tokens={tokens} />
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>

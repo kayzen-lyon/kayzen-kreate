@@ -75,6 +75,11 @@ test("analyse en mode local, historique et export PNG", async ({ page }) => {
   await page.locator("#resultat").getByRole("button", { name: "Palette en PNG" }).click();
   expect((await download).suggestedFilename()).toBe("palette-fixture.example.png");
 
+  await expect(page.getByRole("img", { name: /^Schéma des jetons.*primary → button-primary/ })).toBeVisible();
+  const diagram = page.waitForEvent("download");
+  await page.locator("#resultat").getByRole("button", { name: "Schéma en PNG" }).click();
+  expect((await diagram).suggestedFilename()).toBe("diagram-fixture.example.png");
+
   await page.getByRole("tab", { name: "Profil diagram-design" }).click();
   await expect(page.locator("#file-panel code")).toContainText("slug: fixture-example");
   const profile = page.waitForEvent("download");

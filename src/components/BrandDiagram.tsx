@@ -33,7 +33,9 @@ export const BrandDiagram = ({ skin }: { skin: keyof typeof SKINS }) => {
   const c = SKINS[skin];
   return (
     <figure className="grid content-start gap-3">
-      <svg viewBox="0 0 360 456" className="h-auto w-full rounded-2xl border border-border" style={{ backgroundColor: c.paper }} role="img" aria-label={`${d.alt} ${d.skins[skin]}.`}>
+      <svg viewBox="0 0 360 456" className="h-auto w-full rounded-2xl border border-border" role="img" aria-label={`${d.alt} ${d.skins[skin]}.`}>
+        {/* Un attribut style serait bloqué par la politique de sécurité dans la page prérendue. */}
+        <rect width="360" height="456" fill={c.paper} />
         {LINKS.map(([path, x, y]) => (
           <g key={path}>
             <path d={path} fill="none" stroke={c.muted} strokeWidth="1.2" />

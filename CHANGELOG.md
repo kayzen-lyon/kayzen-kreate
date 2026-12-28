@@ -2,6 +2,11 @@
 
 Les dates sont celles de la mise en ligne sur https://kreate.kayzen-lyon.com.
 
+## 2026-12-28 — schéma sur la page de résultat
+
+- Le schéma du DESIGN.md est aussi dessiné sur la page de résultat, sans charger Mermaid, et se télécharge en PNG.
+- Correction : le schéma clair de l'accueil perdait son fond en ligne, la politique de sécurité bloquant les attributs `style` des pages prérendues.
+
 ## 2026-12-28 — schéma dans le DESIGN.md
 
 - Nouvelle section « Diagram » : un schéma Mermaid qui relie les couleurs et la typographie mesurées aux composants principaux, chaque bloc étant peint avec ses couleurs. Les analyses en cache la reçoivent aussi, sans nouvelle mesure.
