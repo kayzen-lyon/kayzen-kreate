@@ -33,7 +33,7 @@ export const isPromoActive = (now: number = Date.now()): boolean => now < PROMO_
 const REF = "kreate";
 const withRef = (url: string): string => `${url}?ref=${REF}`;
 
-export type GroupAppId = "email" | "uptosell" | "juris" | "crm" | "inbox" | "kleaner" | "kayz" | "kloud";
+export type GroupAppId = "email" | "uptosell" | "juris" | "crm" | "inbox" | "kleaner" | "zip" | "kayz" | "kloud";
 
 export type GroupApp = {
   id: GroupAppId;
@@ -43,7 +43,7 @@ export type GroupApp = {
   thumb: string;
 };
 
-/** Les huit applications phares, dans l'ordre du pied de page de www. */
+/** Les neuf applications phares, dans l'ordre du pied de page de www. */
 export const FEATURED_APPS: readonly GroupApp[] = [
   { id: "email", name: "Em@il by KAYZEN", href: withRef("https://email.kayzen-lyon.com/"), thumb: "/apps/email.webp" },
   { id: "uptosell", name: "UptoSell", href: withRef("https://uptosell.kayzen-lyon.com/"), thumb: "/apps/uptosell.webp" },
@@ -51,6 +51,7 @@ export const FEATURED_APPS: readonly GroupApp[] = [
   { id: "crm", name: "KAYZEN CRM", href: withRef("https://crm.kayzen-lyon.com/"), thumb: "/apps/crm.webp" },
   { id: "inbox", name: "KAYZEN Inbox", href: withRef(`${WWW}/portfolio/kayzen-inbox`), thumb: "/apps/inbox.webp" },
   { id: "kleaner", name: "Kleaner by KAYZEN", href: withRef("https://kleaner.kayzen-lyon.com/"), thumb: "/apps/kleaner.webp" },
+  { id: "zip", name: "K. Zip", href: withRef("https://zip.kayzen-lyon.com/"), thumb: "/apps/zip.webp" },
   { id: "kayz", name: "KAYZ", href: withRef("https://assistant.kayzen-lyon.com/"), thumb: "/apps/kayz.webp" },
   { id: "kloud", name: "Kayzen Kloud", href: withRef("https://kloud.kayzen-lyon.com/"), thumb: "/apps/kloud.webp" },
 ];

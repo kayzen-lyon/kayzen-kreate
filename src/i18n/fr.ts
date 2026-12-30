@@ -149,6 +149,7 @@ const fr = {
       crm: "Relation client installée par KAYZEN",
       inbox: "Tri de boîte mail, en développement",
       kleaner: "Nettoyage de l'ordinateur",
+      zip: "Compresser, extraire et analyser ses archives",
       kayz: "Assistant IA, chat et voix",
       kloud: "Votre compte Telegram en lecteur Windows",
     },

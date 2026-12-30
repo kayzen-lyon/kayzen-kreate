@@ -146,6 +146,7 @@ export const dictEs: Dict = {
       crm: "Gestión de clientes instalada por KAYZEN",
       inbox: "Clasificación del correo, en desarrollo",
       kleaner: "Limpieza del ordenador",
+      zip: "Comprimir, extraer y analizar archivos comprimidos",
       kayz: "Asistente de IA, chat y voz",
       kloud: "Tu cuenta de Telegram como lector de Windows",
     },
