@@ -176,8 +176,8 @@ export const dictEn: Dict = {
 
   hero: {
     eyebrow: "Open source DESIGN.md generator",
-    titleA: "Get the colors, fonts and spacing of any website",
-    titleB: "in a file ready for your AI.",
+    titleA: "Copy the style of any website",
+    titleB: "for your AI.",
     lede: "Paste a URL: the page opens in a real browser, its computed styles are read at four screen widths, and you leave with a DESIGN.md in Google's format, ready for Claude, Cursor or Copilot.",
     appointment: "Book a 30-minute call",
     proof: ["MIT license", "No account or credits", "6 formats", "WCAG contrast"],
