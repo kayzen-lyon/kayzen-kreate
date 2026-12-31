@@ -176,8 +176,8 @@ export const dictDe: Dict = {
 
   hero: {
     eyebrow: "Open-Source-DESIGN.md-Generator",
-    titleA: "Farben, Schriften und Abstände einer Website",
-    titleB: "in einer Datei für Ihre KI.",
+    titleA: "Kopieren Sie den Stil einer Website",
+    titleB: "für Ihre KI.",
     lede: "Fügen Sie eine URL ein: Die Seite öffnet sich in einem echten Browser, ihre berechneten Styles werden bei vier Bildschirmbreiten gelesen, und Sie erhalten eine DESIGN.md im Google-Format, bereit für Claude, Cursor oder Copilot.",
     appointment: "30-Minuten-Gespräch buchen",
     proof: ["MIT-Lizenz", "Ohne Konto und Credits", "6 Formate", "WCAG-Kontraste"],
